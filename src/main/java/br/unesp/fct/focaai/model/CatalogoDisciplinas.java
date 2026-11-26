@@ -4,6 +4,8 @@
 */
 package br.unesp.fct.focaai.model;
 
+import br.unesp.fct.focaai.Json.ControladorContagem;
+import br.unesp.fct.focaai.controller.ControladorDisciplina;
 import br.unesp.fct.focaai.model.Disciplina;
 import java.util.ArrayList;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -64,7 +66,11 @@ public class CatalogoDisciplinas{
             // precisa ler para manter atualizado!
             carregarJson();
 
-            Disciplina d = new Disciplina(nomeDisciplina);
+            ControladorContagem controladorContagem = new ControladorContagem();
+
+            int id = controladorContagem.encontrarId("Disciplina");
+
+            Disciplina d = new Disciplina(id, nomeDisciplina);
 
             disciplinas.add(d);
 
@@ -86,6 +92,21 @@ public class CatalogoDisciplinas{
         
         return null;
         
+    }
+
+    public Disciplina buscarDisciplina (int idDisciplina){
+
+        // precisa ler para manter atualizado!
+        carregarJson();
+
+        for (Disciplina c: disciplinas){
+            if (c.getIdDisciplina() == idDisciplina){
+                return c;
+            }
+        }
+
+        return null;
+
     }
 
     public ArrayList<Disciplina> buscarDisciplinaTrecho(String nomeDisciplina){
@@ -165,7 +186,7 @@ public class CatalogoDisciplinas{
     }
     
     
-    
+    // TODO
     // parâmetro: Object registros (PRÓXIMA SPRINT)
     public boolean verificarRegistrosSessoes (Disciplina disciplinaParaExclusao){
         

@@ -19,15 +19,7 @@ public class TestarConteudo {
         
         ControladorConteudos c = new ControladorConteudos();
 
-        ArrayList<Conteudo> conts = c.listarConteudosDisciplina("Matematica");
 
-        c.cadastrarConteudo("Matematica", "Calculo 1");
-
-        conts = c.listarConteudosDisciplina("Matematica");
-
-        for (Conteudo cont: conts){
-            System.out.println(cont.getTitulo());
-        }
     }
     
     

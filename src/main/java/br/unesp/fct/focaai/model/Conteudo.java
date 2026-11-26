@@ -7,7 +7,7 @@ public class Conteudo {
 
     private int idConteudo;
 
-    private String NomeDisciplina;
+    private int idDisciplina;
 
     private String titulo;
 
@@ -21,9 +21,9 @@ public class Conteudo {
 
     }
 
-    public Conteudo(int id, String NomeDisciplina, String titulo) {
+    public Conteudo(int id, int idDisciplina, String titulo) {
         this.idConteudo = id;
-        this.NomeDisciplina = NomeDisciplina;
+        this.idDisciplina = idDisciplina;
         this.titulo = titulo;
         this.percentualDeConclusao = 0.0;
         this.statusDominio = StatusDominio.NaoCompreendido;
@@ -38,12 +38,12 @@ public class Conteudo {
         this.idConteudo = idConteudo;
     }
 
-    public String getNomeDisciplina() {
-        return NomeDisciplina;
+    public int getIdDisciplina() {
+        return idDisciplina;
     }
 
-    public void setNomeDisciplina(String NomeDisciplina) {
-        this.NomeDisciplina = NomeDisciplina;
+    public void setIdDisciplina(int idDisciplina) {
+        this.idDisciplina = idDisciplina;
     }
 
     public String getTitulo() {

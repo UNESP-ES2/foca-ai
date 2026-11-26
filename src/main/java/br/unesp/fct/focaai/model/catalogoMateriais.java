@@ -1,5 +1,7 @@
 package br.unesp.fct.focaai.model;
 
+import br.unesp.fct.focaai.Json.ControladorContagem;
+import br.unesp.fct.focaai.controller.ControladorConteudos;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
@@ -9,7 +11,7 @@ import java.util.ArrayList;
 
 public class catalogoMateriais {
 
-    private ArrayList<Material> materiais;
+    private ArrayList<Material> materiais = new ArrayList<>();
 
     // atributos relacionados com o Json
     private final File arquivoJson;
@@ -22,7 +24,7 @@ public class catalogoMateriais {
     
     public catalogoMateriais(String caminhoPacote) {
         File pastaDiretorio = new File(caminhoPacote);
-        arquivoJson = new File(pastaDiretorio, "materias.json");
+        arquivoJson = new File(pastaDiretorio, "materiais.json");
 
         this.objectMapper = new ObjectMapper();
         this.objectMapper.enable(SerializationFeature.INDENT_OUTPUT);
@@ -30,9 +32,10 @@ public class catalogoMateriais {
         carregarJson();
     }
 
-    private Conteudo[] conteudo;
 
-    private Void cadastrarMaterial(String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
+    public Void cadastrarMaterial(String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
+        carregarJson();
+
         return null;
     }
 
@@ -44,20 +47,22 @@ public class catalogoMateriais {
         return null;
     }
 
-    private void editarMaterial(String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
+    public void editarMaterial(String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
 
     }
 
-    private void excluirMaterial(String titulo) {
+    public void excluirMaterial(String titulo) {
 
     }
 
-    public Boolean verificarDuplicidadeTituloMaterial(String titulo) {
+    public Boolean verificarDuplicidadeTituloMaterial(String titulo, int idConteudo) {
+        carregarJson();
+
 
         for (Material m : materiais) {
 
             // ja existe
-            if (m.getTitulo().equals(titulo)) {
+            if (m.getTitulo().equals(titulo) && m.getIdConteudo() == idConteudo) {
                 return true;
             }
         }
@@ -83,14 +88,23 @@ public class catalogoMateriais {
     }
     
     // TODO
-    public Material registrarMaterial(String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
+    public Material registrarMaterial(int idConteudo, String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
 
-        Material m = new Material(titulo, tipo, qtdExercicios, qtdPaginas);
+        Material m = new Material();
+
+        ControladorContagem controladorContagem = new ControladorContagem();
+
+        int id = controladorContagem.encontrarId("Material");
+
+        materiais.add(m.create(id, idConteudo, titulo, tipo, qtdExercicios, qtdPaginas));
 
         salvarJson();
-        
-        // NAO TERMINEI
-        
+
+        ControladorConteudos controladorConteudos = new ControladorConteudos();
+        Conteudo c = controladorConteudos.buscarConteudo(idConteudo);
+
+        // c.calcularPercentualConclusao();
+
         return m;
     }
 

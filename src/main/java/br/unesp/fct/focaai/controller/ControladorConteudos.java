@@ -2,6 +2,8 @@ package br.unesp.fct.focaai.controller;
 
 import br.unesp.fct.focaai.model.CatalogoConteudos;
 import br.unesp.fct.focaai.model.Conteudo;
+import br.unesp.fct.focaai.model.Disciplina;
+
 import java.util.ArrayList;
 
 public class ControladorConteudos {
@@ -10,24 +12,30 @@ public class ControladorConteudos {
 		return null;
 	}
 
-	public ArrayList listarConteudosDisciplina(String disciplina) {
+	public ArrayList listarConteudosDisciplina(int disciplina) {
 
 		CatalogoConteudos c = new CatalogoConteudos();
 
 		return c.listarConteudosDisciplina(disciplina);
 	}
 
-	public Conteudo buscarConteudo(String disciplina, String titulo) {
+	public Conteudo buscarConteudo(int disciplina, String titulo) {
 		CatalogoConteudos c = new CatalogoConteudos();
 
 		return c.buscarConteudo(disciplina, titulo);
+	}
+
+	public Conteudo buscarConteudo(int idConteudo){
+		CatalogoConteudos c = new CatalogoConteudos();
+
+		return c.buscarConteudo(idConteudo);
 	}
 
 	public void editarConteudo(int idConteudo, String novoTitulo) {
 
             CatalogoConteudos c = new CatalogoConteudos();
 
-			String disciplina = buscarDisciplina(idConteudo);
+			int disciplina = buscarDisciplina(idConteudo);
 
             boolean verificar = c.verificarDuplicidadeConteudo(disciplina, novoTitulo);
 
@@ -37,8 +45,8 @@ public class ControladorConteudos {
             
 	}
 
-	// função extra para encontrar o nome da disciplina daquele conteúdo
-	public String buscarDisciplina(int idConteudo){
+	// função extra para encontrar o id da disciplina daquele conteúdo
+	public int buscarDisciplina(int idConteudo){
 		CatalogoConteudos c = new CatalogoConteudos();
 
 		return c.buscarDisciplina(idConteudo);
@@ -65,15 +73,15 @@ public class ControladorConteudos {
 		return null;
 	}
 
-	public void cadastrarConteudo(String disciplina, String titulo) {
+	public void cadastrarConteudo(int idDisciplina, String titulo) {
 
             CatalogoConteudos c = new CatalogoConteudos();
             
-            boolean verificar = c.verificarDuplicidadeConteudo(disciplina, titulo);
+            boolean verificar = c.verificarDuplicidadeConteudo(idDisciplina, titulo);
             
             if (verificar == false){
                 
-                c.registrarConteudo(disciplina, titulo);
+                c.registrarConteudo(idDisciplina, titulo);
             }
             
 	}

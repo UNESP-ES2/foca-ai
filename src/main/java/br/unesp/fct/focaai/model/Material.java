@@ -12,17 +12,32 @@ public class Material {
 
     private int idMaterial;
 
+    private int idConteudo;
+
     private NivelAssimilacao nivelAssimilacao;
 
-    public Material(String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
+    public Material(){}
+
+    public Material(int idMaterial, int idConteudo, String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
+        this.idMaterial = idMaterial;
+        this.idConteudo = idConteudo;
         this.titulo = titulo;
         this.tipo = tipo;
         this.qtdExercicios = qtdExercicios;
         this.qtdPaginas = qtdPaginas;
+        this.nivelAssimilacao = NivelAssimilacao.NaoCompreendido;
     }
     
-    public Material create(String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
-        return new Material(titulo, tipo, qtdExercicios, qtdPaginas);
+    public Material create(int idMaterial, int idConteudo, String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
+        return new Material(idMaterial, idConteudo, titulo, tipo, qtdExercicios, qtdPaginas);
+    }
+
+    public int getIdConteudo() {
+        return idConteudo;
+    }
+
+    public void setIdConteudo(int idConteudo) {
+        this.idConteudo = idConteudo;
     }
 
     public String getTitulo() {

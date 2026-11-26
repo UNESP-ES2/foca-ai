@@ -2,6 +2,7 @@ package br.unesp.fct.focaai.model;
 
 import br.unesp.fct.focaai.Json.ContagemJSON;
 import br.unesp.fct.focaai.Json.ControladorContagem;
+import br.unesp.fct.focaai.controller.ControladorDisciplina;
 import br.unesp.fct.focaai.model.Disciplina;
 import java.util.ArrayList;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -52,13 +53,13 @@ public class CatalogoConteudos {
         salvarJson();
     }
 
-    public Boolean verificarDuplicidadeConteudo(String disciplina, String titulo) {
+    public Boolean verificarDuplicidadeConteudo(int disciplina, String titulo) {
 
         carregarJson();
 
         if (conteudos != null) {
             for (Conteudo c : conteudos) {
-                if (c.getNomeDisciplina().equals(disciplina) && c.getTitulo().equals(titulo)) {
+                if (c.getIdDisciplina() == disciplina && c.getTitulo().equals(titulo)) {
 
                     // ja existe
                     return true;
@@ -70,7 +71,7 @@ public class CatalogoConteudos {
         return false;
     }
 
-    public void registrarConteudo(String disciplina, String titulo) {
+    public void registrarConteudo(int disciplina, String titulo) {
         carregarJson();
 
         ControladorContagem controladorContagem = new ControladorContagem();
@@ -84,13 +85,13 @@ public class CatalogoConteudos {
         salvarJson();
     }
 
-    public ArrayList<Conteudo> listarConteudosDisciplina(String disciplina) {
+    public ArrayList<Conteudo> listarConteudosDisciplina(int disciplina) {
         carregarJson();
 
         ArrayList<Conteudo> retorno = new ArrayList<>();
 
         for (Conteudo c: conteudos){
-            if (c.getNomeDisciplina().equals(disciplina)){
+            if (c.getIdDisciplina() == disciplina){
                 retorno.add(c);
             }
         }
@@ -98,11 +99,11 @@ public class CatalogoConteudos {
         return retorno;
     }
 
-    public Conteudo buscarConteudo(String disciplina, String titulo) {
+    public Conteudo buscarConteudo(int disciplina, String titulo) {
         carregarJson();
 
         for (Conteudo c: conteudos){
-            if (c.getNomeDisciplina().equals(disciplina) && c.getTitulo().equals(titulo)){
+            if (c.getIdDisciplina() == disciplina && c.getTitulo().equals(titulo)){
                 return c;
             }
         }
@@ -110,16 +111,31 @@ public class CatalogoConteudos {
         return null;
     }
 
-    public String buscarDisciplina(int id){
+    public Conteudo buscarConteudo(int idConteudo){
         carregarJson();
 
         for (Conteudo c: conteudos){
-            if (c.getIdConteudo() == id){
-                return c.getNomeDisciplina();
+            if (c.getIdConteudo() == idConteudo){
+                return c;
             }
         }
 
-        return "";
+        return null;
+    }
+
+
+    // TODO
+    public int buscarDisciplina(int idConteudo){
+        carregarJson();
+
+        for (Conteudo c: conteudos){
+            if (c.getIdConteudo() == idConteudo){
+
+                return c.getIdDisciplina();
+            }
+        }
+
+        return 0;
     }
 
     public void editarConteudo(int idConteudo, String novoTitulo) {

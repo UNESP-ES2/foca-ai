@@ -10,27 +10,27 @@ public class controladorMateriais {
 		return null;
 	}
 
-	private void cadastrarMaterial(String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
+	public void cadastrarMaterial(int idConteudo, String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
             catalogoMateriais c = new catalogoMateriais();
             
-            boolean verificar = c.verificarDuplicidadeTituloMaterial(titulo);
+            boolean verificar = c.verificarDuplicidadeTituloMaterial(titulo, idConteudo);
             
             if (verificar == false){
                 
-                c.registrarMaterial(titulo, tipo, qtdExercicios, qtdPaginas);
+                c.registrarMaterial(idConteudo, titulo, tipo, qtdExercicios, qtdPaginas);
             }
             
 	}
 
-	private void editarMaterial(String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
+	public void editarMaterial(String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
 
 	}
 
-	private void confirmarEdicaoMaterial(Boolean confirma) {
+	public void confirmarEdicaoMaterial(Boolean confirma) {
 
 	}
 
-	private void confirmarExclusaoMaterial(String titulo, boolean proceder) {
+	public void confirmarExclusaoMaterial(String titulo, boolean proceder) {
 
 	}
 

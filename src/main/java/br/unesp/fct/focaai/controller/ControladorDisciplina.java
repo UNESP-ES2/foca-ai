@@ -38,8 +38,15 @@ public class ControladorDisciplina {
     public void criarDisciplina(String nomeDisciplina) {
         catalogoDisciplinas.criarDisciplinas(nomeDisciplina);
     }
+
     public Disciplina buscarDisciplina(String nomeDisciplina) {
         Disciplina busca = catalogoDisciplinas.buscarDisciplina(nomeDisciplina);
+
+        return busca;
+    }
+
+    public Disciplina buscarDisciplina(int idDisciplina){
+        Disciplina busca = catalogoDisciplinas.buscarDisciplina(idDisciplina);
 
         return busca;
     }
