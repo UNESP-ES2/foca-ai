@@ -1,57 +1,200 @@
 package br.unesp.fct.focaai.model;
 
+import br.unesp.fct.focaai.Json.ContagemJSON;
+import br.unesp.fct.focaai.Json.ControladorContagem;
+import br.unesp.fct.focaai.model.Disciplina;
 import java.util.ArrayList;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.core.type.TypeReference;
+import java.io.File;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Objects;
 
 public class CatalogoConteudos {
 
-	private ArrayList conteudos;
+    private ArrayList<Conteudo> conteudos = new ArrayList<>();
 
-	public void criarConteudo(String nomeDisciplina, String titulo) {
+    private final File arquivoJson;
+    private final ObjectMapper objectMapper;
 
-	}
+    public CatalogoConteudos() {
+        this("src/main/java/br/unesp/fct/focaai/Json");
+    }
 
-	public ArrayList listarConteudos() {
-		return null;
-	}
+    public CatalogoConteudos(String caminhoPacote) {
+        File pastaDiretorio = new File(caminhoPacote);
+        arquivoJson = new File(pastaDiretorio, "conteudos.json");
 
-	public void excluirConteudo(int idConteudo) {
+        this.objectMapper = new ObjectMapper();
+        this.objectMapper.enable(SerializationFeature.INDENT_OUTPUT);
 
-	}
+        carregarJson();
+    }
 
-	public Boolean verificarDuplicidadeConteudo(String disciplina, String titulo) {
-		return null;
-	}
+    public void criarConteudo(String nomeDisciplina, String titulo) {
+        carregarJson();
+        
+        
+        
+    }
 
-	public void registrarConteudo(String disciplina, String titulo) {
+    public ArrayList listarConteudos() {
+        return null;
+    }
 
-	}
+    public void excluirConteudo(int idConteudo) {
+        carregarJson();
 
-	public ArrayList listarConteudosDisciplina(String disciplina) {
-		return null;
-	}
+        conteudos.removeIf(c -> Objects.equals(c.getIdConteudo(), idConteudo));
 
-	public Conteudo buscarConteudo(String disciplina, String titulo) {
-		return null;
-	}
+        salvarJson();
+    }
 
-	public void editarConteudo(int idConteudo, String novoTitulo) {
+    public Boolean verificarDuplicidadeConteudo(String disciplina, String titulo) {
 
-	}
+        carregarJson();
 
-	public Boolean verificarVinculosConteudo(int idConteudo) {
-		return null;
-	}
+        if (conteudos != null) {
+            for (Conteudo c : conteudos) {
+                if (c.getNomeDisciplina().equals(disciplina) && c.getTitulo().equals(titulo)) {
 
-	public Boolean validarConteudo(int idConteudo, String disciplina) {
-		return null;
-	}
+                    // ja existe
+                    return true;
+                }
+            }
+        }
 
-	public void salvarJson() {
+        // nao existe
+        return false;
+    }
 
-	}
+    public void registrarConteudo(String disciplina, String titulo) {
+        carregarJson();
 
-	public void carregarJson() {
+        ControladorContagem controladorContagem = new ControladorContagem();
 
-	}
+        int id = controladorContagem.encontrarId("Conteudo");
+
+        Conteudo c = new Conteudo(id, disciplina, titulo);
+
+        conteudos.add(c);
+
+        salvarJson();
+    }
+
+    public ArrayList<Conteudo> listarConteudosDisciplina(String disciplina) {
+        carregarJson();
+
+        ArrayList<Conteudo> retorno = new ArrayList<>();
+
+        for (Conteudo c: conteudos){
+            if (c.getNomeDisciplina().equals(disciplina)){
+                retorno.add(c);
+            }
+        }
+
+        return retorno;
+    }
+
+    public Conteudo buscarConteudo(String disciplina, String titulo) {
+        carregarJson();
+
+        for (Conteudo c: conteudos){
+            if (c.getNomeDisciplina().equals(disciplina) && c.getTitulo().equals(titulo)){
+                return c;
+            }
+        }
+
+        return null;
+    }
+
+    public String buscarDisciplina(int id){
+        carregarJson();
+
+        for (Conteudo c: conteudos){
+            if (c.getIdConteudo() == id){
+                return c.getNomeDisciplina();
+            }
+        }
+
+        return "";
+    }
+
+    public void editarConteudo(int idConteudo, String novoTitulo) {
+        carregarJson();
+
+        for (Conteudo c: conteudos){
+            if (c.getIdConteudo() == idConteudo){
+                c.setTitulo(novoTitulo);
+            }
+        }
+
+        salvarJson();
+    }
+
+    public Boolean verificarVinculosConteudo(int idConteudo) {
+        carregarJson();
+
+        for (Conteudo c: conteudos){
+            if (c.getIdConteudo() == idConteudo){
+                return c.verificarVinculosConteudo(idConteudo);
+            }
+        }
+
+        // não encontrou o conteúdo
+        return false;
+    }
+
+    public Boolean validarConteudo(int idConteudo, String disciplina) {
+        carregarJson();
+        
+        return null;
+    }
+
+    // grava com integridade atômica -> evita que caso programa falhe, o disciplinas.json fique pela metade ou corrompido
+    public void salvarJson() {
+
+        // cria um arquivo temporário na mesma pasta do arquivo oficial
+        File arquivoTemp = new File(arquivoJson.getParent(), arquivoJson.getName() + ".tmp");
+
+        try {
+            //  escreve primeiro no arquivo temporário
+            objectMapper.writeValue(arquivoTemp, this.conteudos);
+
+            //  substitui o arquivo original pelo temporário de forma atômica
+            // o temp vira oficial
+            java.nio.file.Files.move(
+                    arquivoTemp.toPath(),
+                    arquivoJson.toPath(),
+                    java.nio.file.StandardCopyOption.REPLACE_EXISTING,
+                    java.nio.file.StandardCopyOption.ATOMIC_MOVE
+            );
+
+            System.out.println("Arquivo JSON salvo com sucesso.");
+
+        } catch (IOException e) {
+            System.err.println("Erro ao salvar o arquivo JSON: " + e.getMessage());
+
+            // se algo der errado -> limpa o temp
+            if (arquivoTemp.exists()) {
+                arquivoTemp.delete();
+            }
+        }
+    }
+
+    public void carregarJson() {
+        if (arquivoJson.exists() && arquivoJson.length() > 0) {
+            try {
+                // le o JSON e joga para o arraylist
+                this.conteudos = objectMapper.readValue(arquivoJson, new TypeReference<ArrayList<Conteudo>>() {
+                });
+            } catch (IOException e) {
+                System.err.println("Erro ao carregar o arquivo JSON: " + e.getMessage());
+                this.conteudos = new ArrayList<>();
+            }
+        }
+    }
 
 }

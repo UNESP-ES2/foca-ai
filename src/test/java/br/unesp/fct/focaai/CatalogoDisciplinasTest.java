@@ -30,7 +30,7 @@ public class CatalogoDisciplinasTest {
     @BeforeEach
     public void setUp() {
         // passa o caminho da pasta temporária para o novo construtor
-        catalogoDisciplinas = new CatalogoDisciplinas(pastaTemporaria.getAbsolutePath());
+        //catalogoDisciplinas = new CatalogoDisciplinas(pastaTemporaria.getAbsolutePath());
 
         catalogoDisciplinas.setDisciplinas(new ArrayList<>());
         catalogoDisciplinas.salvarJson(); // salva só no arquivo temporário!

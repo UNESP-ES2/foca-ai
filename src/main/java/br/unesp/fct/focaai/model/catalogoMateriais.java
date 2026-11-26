@@ -1,67 +1,144 @@
 package br.unesp.fct.focaai.model;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
+import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 
 public class catalogoMateriais {
 
-	private ArrayList<Material> materiais;
+    private ArrayList<Material> materiais;
 
-	private Conteudo[] conteudo;
+    // atributos relacionados com o Json
+    private final File arquivoJson;
+    private final ObjectMapper objectMapper;
 
-	private Void cadastrarMaterial(String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
-		return null;
-	}
+    // construtor de CatalogoDisciplinas para persistência
+    public catalogoMateriais() {
+        this("src/main/java/br/unesp/fct/focaai/Json");
+    }
+    
+    public catalogoMateriais(String caminhoPacote) {
+        File pastaDiretorio = new File(caminhoPacote);
+        arquivoJson = new File(pastaDiretorio, "materias.json");
 
-	public void listarMateriais() {
+        this.objectMapper = new ObjectMapper();
+        this.objectMapper.enable(SerializationFeature.INDENT_OUTPUT);
 
-	}
+        carregarJson();
+    }
 
-	public ArrayList<Material> listarMateriais(int idConteudo) {
-		return null;
-	}
+    private Conteudo[] conteudo;
 
-	private void editarMaterial(String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
+    private Void cadastrarMaterial(String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
+        return null;
+    }
 
-	}
+    public void listarMateriais() {
 
-	private void excluirMaterial(String titulo) {
+    }
 
-	}
+    public ArrayList<Material> listarMateriais(int idConteudo) {
+        return null;
+    }
 
-	public Boolean verificarDuplicidadeTituloMaterial(String titulo) {
-		return null;
-	}
+    private void editarMaterial(String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
 
-	public Material buscarMaterial(String titulo) {
-		return null;
-	}
+    }
 
-	public Boolean confirmarEdicao() {
-		return null;
-	}
+    private void excluirMaterial(String titulo) {
 
-	public Boolean validarMateriais(ArrayList<Material> materiais) {
-		return null;
-	}
+    }
 
-	public void calcularNivelAssimilacao(int idMaterial) {
+    public Boolean verificarDuplicidadeTituloMaterial(String titulo) {
 
-	}
+        for (Material m : materiais) {
 
-	public Material registrarMaterial(String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
-		return null;
-	}
+            // ja existe
+            if (m.getTitulo().equals(titulo)) {
+                return true;
+            }
+        }
 
-	public Boolean verificarTotalMinimoRealizado(String titulo, int novoTotal) {
-		return null;
-	}
+        // nao existe
+        return false;
+    }
 
-	public void salvarJson() {
+    public Material buscarMaterial(String titulo) {
+        return null;
+    }
 
-	}
+    public Boolean confirmarEdicao() {
+        return null;
+    }
 
-	public void carregarJson() {
+    public Boolean validarMateriais(ArrayList<Material> materiais) {
+        return null;
+    }
 
-	}
+    public void calcularNivelAssimilacao(int idMaterial) {
+
+    }
+    
+    // TODO
+    public Material registrarMaterial(String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
+
+        Material m = new Material(titulo, tipo, qtdExercicios, qtdPaginas);
+
+        salvarJson();
+        
+        // NAO TERMINEI
+        
+        return m;
+    }
+
+    public Boolean verificarTotalMinimoRealizado(String titulo, int novoTotal) {
+        return null;
+    }
+
+    public void salvarJson() {
+
+        // cria um arquivo temporário na mesma pasta do arquivo oficial
+        File arquivoTemp = new File(arquivoJson.getParent(), arquivoJson.getName() + ".tmp");
+
+        try {
+            //  escreve primeiro no arquivo temporário
+            objectMapper.writeValue(arquivoTemp, this.materiais);
+
+            //  substitui o arquivo original pelo temporário de forma atômica
+            // o temp vira oficial
+            java.nio.file.Files.move(
+                    arquivoTemp.toPath(),
+                    arquivoJson.toPath(),
+                    java.nio.file.StandardCopyOption.REPLACE_EXISTING,
+                    java.nio.file.StandardCopyOption.ATOMIC_MOVE
+            );
+
+            System.out.println("Arquivo JSON salvo com sucesso.");
+
+        } catch (IOException e) {
+            System.err.println("Erro ao salvar o arquivo JSON: " + e.getMessage());
+
+            // se algo der errado -> limpa o temp
+            if (arquivoTemp.exists()) {
+                arquivoTemp.delete();
+            }
+        }
+
+    }
+
+    public void carregarJson(){
+        if (arquivoJson.exists() && arquivoJson.length() > 0) {
+            try {
+                // le o JSON e joga para o arraylist
+                this.materiais = objectMapper.readValue(arquivoJson, new TypeReference<ArrayList<Material>>() {});
+            } catch (IOException e) {
+                System.err.println("Erro ao carregar o arquivo JSON: " + e.getMessage());
+                this.materiais = new ArrayList<>();
+            }
+        }
+    }
 
 }

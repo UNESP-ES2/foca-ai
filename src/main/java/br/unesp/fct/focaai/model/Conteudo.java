@@ -5,60 +5,100 @@ import java.util.ArrayList;
 
 public class Conteudo {
 
-	private int idConteudo;
+    private int idConteudo;
 
-	private String NomeDisciplina;
+    private String NomeDisciplina;
 
-	private String titulo;
+    private String titulo;
 
-	private Double percentualDeConclusao;
+    private Double percentualDeConclusao;
 
-	private StatusDominio statusDominio;
+    private StatusDominio statusDominio;
 
-	private LocalDateTime dataCadastro;
+    private String dataCadastro;
 
-	public Conteudo Conteudo(int idConteudo, String nomeDisciplina, String titulo) {
-		return null;
-	}
+    public Conteudo(){
 
-	public int getIdConteudo() {
-		return 0;
-	}
+    }
 
-	public String getNomeDisciplina() {
-		return null;
-	}
+    public Conteudo(int id, String NomeDisciplina, String titulo) {
+        this.idConteudo = id;
+        this.NomeDisciplina = NomeDisciplina;
+        this.titulo = titulo;
+        this.percentualDeConclusao = 0.0;
+        this.statusDominio = StatusDominio.NaoCompreendido;
+        this.dataCadastro = LocalDateTime.now().toString();
+    }
 
-	public String getTitulo() {
-		return null;
-	}
+    public int getIdConteudo() {
+        return idConteudo;
+    }
 
-	public Double getPercentualConclusao() {
-		return null;
-	}
+    public void setIdConteudo(int idConteudo) {
+        this.idConteudo = idConteudo;
+    }
 
-	public StatusDominio getDominio() {
-		return null;
-	}
+    public String getNomeDisciplina() {
+        return NomeDisciplina;
+    }
 
-	public LocalDateTime getDataCadastro() {
-		return null;
-	}
+    public void setNomeDisciplina(String NomeDisciplina) {
+        this.NomeDisciplina = NomeDisciplina;
+    }
 
-	public void setTitulo(String novoTitulo) {
+    public String getTitulo() {
+        return titulo;
+    }
 
-	}
+    public void setTitulo(String titulo) {
+        this.titulo = titulo;
+    }
 
-	public void calcularPercentualConclusao(ArrayList<Material> materiais) {
+    public Double getPercentualDeConclusao() {
+        return percentualDeConclusao;
+    }
 
-	}
+    public void setPercentualDeConclusao(Double percentualDeConclusao) {
+        this.percentualDeConclusao = percentualDeConclusao;
+    }
 
-	public void atualizarStatusDominio(ArrayList<Material> materiais) {
+    public StatusDominio getStatusDominio() {
+        return statusDominio;
+    }
 
-	}
+    public void setStatusDominio(StatusDominio statusDominio) {
+        this.statusDominio = statusDominio;
+    }
 
-	public Boolean verificarVinculosConteudo(int idConteudo) {
-		return null;
-	}
+    public String getDataCadastro() {
+        return dataCadastro;
+    }
+
+    public void setDataCadastro(String dataCadastro) {
+        this.dataCadastro = dataCadastro;
+    }
+
+    public void calcularPercentualConclusao(ArrayList<Material> materiais) {
+
+    }
+
+    public void atualizarStatusDominio(ArrayList<Material> materiais) {
+
+    }
+
+    // TODO: precisa verificar se há materiais, provas ou sessões de estudo vinculados ao conteúdo
+    public Boolean verificarVinculosConteudo(int idConteudo) {
+
+        // materiais
+        // if (controladormaterial. ()) return true
+
+        // provas
+        // if (controladorprova. ()) return true
+
+        // sessoes
+        // if (controladorsessao. ()) return true
+
+        return null;
+    }
 
 }

@@ -8,6 +8,7 @@ module br.unesp.fct.focaai {
     opens br.unesp.fct.focaai.controller to javafx.fxml, org.junit.platform.commons;
     opens br.unesp.fct.focaai.model to javafx.base, com.fasterxml.jackson.databind;
     opens br.unesp.fct.focaai.view to javafx.graphics, javafx.fxml;
+    opens br.unesp.fct.focaai.Json to com.fasterxml.jackson.databind;
 
     // Exportação dos pacotes públicos
     exports br.unesp.fct.focaai;

@@ -2,48 +2,87 @@ package br.unesp.fct.focaai.model;
 
 public class Material {
 
-	private String titulo;
+    private String titulo;
 
-	private String tipo;
+    private String tipo;
 
-	private int qtdExercicios;
+    private int qtdExercicios;
 
-	private int qtdPaginas;
+    private int qtdPaginas;
 
-	private int idMaterial;
+    private int idMaterial;
 
-	private NivelAssimilacao nivelAssimilacao;
+    private NivelAssimilacao nivelAssimilacao;
 
-	public Material create(String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
-		return null;
-	}
+    public Material(String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
+        this.titulo = titulo;
+        this.tipo = tipo;
+        this.qtdExercicios = qtdExercicios;
+        this.qtdPaginas = qtdPaginas;
+    }
+    
+    public Material create(String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
+        return new Material(titulo, tipo, qtdExercicios, qtdPaginas);
+    }
 
-	public void setTitulo(String titulo) {
+    public String getTitulo() {
+        return titulo;
+    }
 
-	}
+    public void setTitulo(String titulo) {
+        this.titulo = titulo;
+    }
 
-	public void setTipo(String tipo) {
+    public String getTipo() {
+        return tipo;
+    }
 
-	}
+    public void setTipo(String tipo) {
+        this.tipo = tipo;
+    }
 
-	public void setqtdExercicios(int qtdExercicios) {
+    public int getQtdExercicios() {
+        return qtdExercicios;
+    }
 
-	}
+    public void setQtdExercicios(int qtdExercicios) {
+        this.qtdExercicios = qtdExercicios;
+    }
 
-	public void setQtdPaginas(int qtdPaginas) {
+    public int getQtdPaginas() {
+        return qtdPaginas;
+    }
 
-	}
+    public void setQtdPaginas(int qtdPaginas) {
+        this.qtdPaginas = qtdPaginas;
+    }
 
-	public void editarMaterial(String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
+    public int getIdMaterial() {
+        return idMaterial;
+    }
 
-	}
+    public void setIdMaterial(int idMaterial) {
+        this.idMaterial = idMaterial;
+    }
 
-	public void calcularNivelAssimilacao(int idMaterial) {
+    public NivelAssimilacao getNivelAssimilacao() {
+        return nivelAssimilacao;
+    }
 
-	}
+    public void setNivelAssimilacao(NivelAssimilacao nivelAssimilacao) {
+        this.nivelAssimilacao = nivelAssimilacao;
+    }
 
-	public void zerarQuantidadeRealizadaAnterior() {
+    public void editarMaterial(String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
 
-	}
+    }
+
+    public void calcularNivelAssimilacao(int idMaterial) {
+
+    }
+
+    public void zerarQuantidadeRealizadaAnterior() {
+
+    }
 
 }
