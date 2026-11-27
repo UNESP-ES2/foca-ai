@@ -5,8 +5,7 @@
 package br.unesp.fct.focaai.model;
 
 import br.unesp.fct.focaai.Json.ControladorContagem;
-import br.unesp.fct.focaai.controller.ControladorDisciplina;
-import br.unesp.fct.focaai.model.Disciplina;
+
 import java.util.ArrayList;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;

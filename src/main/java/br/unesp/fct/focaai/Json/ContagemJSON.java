@@ -1,15 +1,7 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package br.unesp.fct.focaai.Json;
 
-/**
- *
- * @author Cauan
- */
 public class ContagemJSON {
-    
+
     public String nome;
     public int contagem;
 
@@ -37,6 +29,6 @@ public class ContagemJSON {
     public void setContagem(int contagem) {
         this.contagem = contagem;
     }
-    
-    
+
+
 }

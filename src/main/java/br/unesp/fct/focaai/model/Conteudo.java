@@ -80,10 +80,51 @@ public class Conteudo {
 
     public void calcularPercentualConclusao(ArrayList<Material> materiais) {
 
+        int quantidade_de_materiais_concluido = 0;
+
+        for (Material m: materiais){
+            if (m.getNivelAssimilacao() == NivelAssimilacao.Concluido){
+                quantidade_de_materiais_concluido += 1;
+            }
+        }
+
+        if (materiais.size() != 0){
+            Double percentual = quantidade_de_materiais_concluido / materiais.size() * 100.0;
+            setPercentualDeConclusao(percentual);
+        }
+        else {
+            setPercentualDeConclusao(0.0);
+        }
+
     }
 
     public void atualizarStatusDominio(ArrayList<Material> materiais) {
 
+        NivelAssimilacao n = NivelAssimilacao.Concluido;
+
+        for (Material m: materiais){
+            if (m.getNivelAssimilacao() == NivelAssimilacao.Revisar){
+                n = NivelAssimilacao.Revisar;
+            }
+            if (m.getNivelAssimilacao() == NivelAssimilacao.NaoCompreendido){
+                n = NivelAssimilacao.NaoCompreendido;
+                break;
+            }
+        }
+
+        setStatusDominio(conversaoNivelStatus(n));
+    }
+
+    private StatusDominio conversaoNivelStatus(NivelAssimilacao n){
+
+        if (n == NivelAssimilacao.Revisar){
+            return StatusDominio.Revisar;
+        }
+        if (n == NivelAssimilacao.Concluido){
+            return StatusDominio.Concluido;
+        }
+
+        return StatusDominio.NaoCompreendido;
     }
 
     // TODO: precisa verificar se há materiais, provas ou sessões de estudo vinculados ao conteúdo

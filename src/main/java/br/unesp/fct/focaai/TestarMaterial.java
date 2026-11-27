@@ -1,20 +1,22 @@
 package br.unesp.fct.focaai;
 
+import br.unesp.fct.focaai.controller.ControladorConteudos;
+import br.unesp.fct.focaai.controller.ControladorDisciplina;
 import br.unesp.fct.focaai.controller.controladorMateriais;
+import br.unesp.fct.focaai.model.Material;
+
+import java.util.ArrayList;
 
 public class TestarMaterial {
 
     public static void main(String[] args) {
 
 
-        controladorMateriais c = new controladorMateriais();
+        ControladorConteudos controladorConteudos = new ControladorConteudos();
+        controladorMateriais controladorMateriais = new controladorMateriais();
 
-        // idConteudo
-        // titulo
-        // tipo: prático ou teórico
-        // qnt de exercicios
-        // qnt de paginas
-        // c.cadastrarMaterial(1, "Nao sei", "Prático", 1, 2);
+        // depende de sessão de estudo!
+        //controladorMateriais.editarMaterial(1, 1, "", "", 5, 10);
 
     }
 

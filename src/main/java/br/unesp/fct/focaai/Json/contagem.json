@@ -1,4 +1,10 @@
 [ {
   "nome" : "Disciplina",
+  "contagem" : 1
+}, {
+  "nome" : "Conteudo",
   "contagem" : 2
+}, {
+  "nome" : "Material",
+  "contagem" : 4
 } ]

@@ -44,16 +44,63 @@ public class catalogoMateriais {
     }
 
     public ArrayList<Material> listarMateriais(int idConteudo) {
-        return null;
+        carregarJson();
+
+        ArrayList<Material> m = new ArrayList<>();
+
+        for (Material l: materiais){
+            if (l.getIdConteudo() == idConteudo){
+                m.add(l);
+            }
+        }
+
+        return m;
     }
 
     public void editarMaterial(String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
 
     }
 
-    public void excluirMaterial(String titulo) {
+    // TODO: ver se está atualizando percentual e status do domínio (ainda não é possível pois nn tem sessão de estudo)
+    public void excluirMaterial(int idMaterial) {
+        carregarJson();
 
+        ControladorConteudos controladorConteudos = new ControladorConteudos();
+        int idConteudo = 1;
+
+        for (Material m: materiais){
+
+            // encontrou o material
+            if (m.getIdMaterial() == idMaterial){
+                CatalogoConteudos catalogoConteudos = new CatalogoConteudos();
+
+                // pega o id do conteúdo -> para recalcular percentual e atualizar status do domínio
+                idConteudo = m.getIdConteudo();
+
+                // remove
+                materiais.remove(m);
+                salvarJson();
+
+                break;
+            }
+        }
+
+        // recalculando percentual de conclusão do Conteúdo e atualizando o status de domínio
+        CatalogoConteudos catalogoConteudos = new CatalogoConteudos();
+        ArrayList<Conteudo> conteudos = catalogoConteudos.getConteudos();
+        ArrayList<Material> listaDeMateriais = listarMateriais(idConteudo);
+
+        for (Conteudo c: conteudos){
+            if (c.getIdConteudo() == idConteudo){
+                c.calcularPercentualConclusao(listaDeMateriais);
+                c.atualizarStatusDominio(listaDeMateriais);
+
+                catalogoConteudos.salvarJson();
+                break;
+            }
+        }
     }
+
 
     public Boolean verificarDuplicidadeTituloMaterial(String titulo, int idConteudo) {
         carregarJson();
@@ -72,6 +119,14 @@ public class catalogoMateriais {
     }
 
     public Material buscarMaterial(String titulo) {
+        carregarJson();
+
+        for (Material m : materiais){
+            if (m.getTitulo().equalsIgnoreCase(titulo)){
+                return m;
+            }
+        }
+
         return null;
     }
 
@@ -86,30 +141,68 @@ public class catalogoMateriais {
     public void calcularNivelAssimilacao(int idMaterial) {
 
     }
-    
-    // TODO
-    public Material registrarMaterial(int idConteudo, String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
 
-        Material m = new Material();
+    public Material registrarMaterial(int idConteudo, String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
+        carregarJson();
 
         ControladorContagem controladorContagem = new ControladorContagem();
 
         int id = controladorContagem.encontrarId("Material");
 
-        materiais.add(m.create(id, idConteudo, titulo, tipo, qtdExercicios, qtdPaginas));
+        Material m = new Material(id, idConteudo, titulo, tipo, qtdExercicios, qtdPaginas);
 
+        materiais.add(m);
+
+        // salvando Material novo
         salvarJson();
 
-        ControladorConteudos controladorConteudos = new ControladorConteudos();
-        Conteudo c = controladorConteudos.buscarConteudo(idConteudo);
+        // calculando percentual de conclusão do Conteúdo e atualizar o status de domínio
+        CatalogoConteudos catalogoConteudos = new CatalogoConteudos();
+        ArrayList<Conteudo> conteudos = catalogoConteudos.getConteudos();
+        ArrayList<Material> listaDeMateriais = listarMateriais(idConteudo);
 
-        // c.calcularPercentualConclusao();
+        for (Conteudo c: conteudos){
+            if (c.getIdConteudo() == idConteudo){
+                c.calcularPercentualConclusao(listaDeMateriais);
+                c.atualizarStatusDominio(listaDeMateriais);
+
+                catalogoConteudos.salvarJson();
+                break;
+            }
+        }
+
 
         return m;
     }
 
-    public Boolean verificarTotalMinimoRealizado(String titulo, int novoTotal) {
-        return null;
+    public Boolean verificarTotalMinimoRealizadoPratico(int idMaterial, int novoTotal) {
+        carregarJson();
+
+        for (Material m: materiais){
+            if (m.getIdMaterial() == idMaterial){
+                if (novoTotal >= m.getQtdExercicios()){
+                    return true;
+                }
+                return false;
+            }
+        }
+
+        return false;
+    }
+
+    public Boolean verificarTotalMinimoRealizadoTeorico(int idMaterial, int novoTotal) {
+        carregarJson();
+
+        for (Material m: materiais){
+            if (m.getIdMaterial() == idMaterial){
+                if (novoTotal >= m.getQtdPaginas()){
+                    return true;
+                }
+                return false;
+            }
+        }
+
+        return false;
     }
 
     public void salvarJson() {

@@ -11,15 +11,9 @@ public class TestarDisciplina {
 
         ControladorDisciplina controladorDisciplina = new ControladorDisciplina();
 
-        Disciplina ret = controladorDisciplina.buscarDisciplina(1);
+        controladorDisciplina.criarDisciplina("Matematica");
 
-        controladorDisciplina.confirmarExclusao(ret, true);
-
-        ArrayList<Disciplina> lista = controladorDisciplina.listarDisciplinas();
-
-        for (Disciplina d : lista){
-            System.out.println(d.getNome());
-        }
+        controladorDisciplina.criarDisciplina("Computação");
 
     }
 

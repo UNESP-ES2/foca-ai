@@ -1,16 +1,13 @@
 package br.unesp.fct.focaai.model;
 
-import br.unesp.fct.focaai.Json.ContagemJSON;
 import br.unesp.fct.focaai.Json.ControladorContagem;
-import br.unesp.fct.focaai.controller.ControladorDisciplina;
-import br.unesp.fct.focaai.model.Disciplina;
+
 import java.util.ArrayList;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.core.type.TypeReference;
 import java.io.File;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Objects;
 
 public class CatalogoConteudos {
@@ -32,6 +29,14 @@ public class CatalogoConteudos {
         this.objectMapper.enable(SerializationFeature.INDENT_OUTPUT);
 
         carregarJson();
+    }
+
+    public ArrayList<Conteudo> getConteudos() {
+        return conteudos;
+    }
+
+    public void setConteudos(ArrayList<Conteudo> conteudos) {
+        this.conteudos = conteudos;
     }
 
     public void criarConteudo(String nomeDisciplina, String titulo) {
@@ -59,7 +64,7 @@ public class CatalogoConteudos {
 
         if (conteudos != null) {
             for (Conteudo c : conteudos) {
-                if (c.getIdDisciplina() == disciplina && c.getTitulo().equals(titulo)) {
+                if (c.getIdDisciplina() == disciplina && c.getTitulo().equalsIgnoreCase(titulo)) {
 
                     // ja existe
                     return true;
@@ -103,7 +108,7 @@ public class CatalogoConteudos {
         carregarJson();
 
         for (Conteudo c: conteudos){
-            if (c.getIdDisciplina() == disciplina && c.getTitulo().equals(titulo)){
+            if (c.getIdDisciplina() == disciplina && c.getTitulo().equalsIgnoreCase(titulo)){
                 return c;
             }
         }

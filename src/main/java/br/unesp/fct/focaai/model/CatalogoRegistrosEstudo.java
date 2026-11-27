@@ -20,7 +20,8 @@ public class CatalogoRegistrosEstudo {
 		return null;
 	}
 
-	public void excluirRegistrosDoMaterial(String titulo) {
+	// TODO: implementar
+	public void excluirRegistrosDoMaterial(int idMaterial) {
 
 	}
 
