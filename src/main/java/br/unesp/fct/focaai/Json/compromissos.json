@@ -1,0 +1,25 @@
+[ {
+  "idCompromisso" : 1,
+  "titulo" : "Entrega 1",
+  "tipo" : "Apresentacao",
+  "data" : "2026-11-29",
+  "horario" : "01:27:42.502893900",
+  "disciplina" : 1,
+  "conteudos" : [ ]
+}, {
+  "idCompromisso" : 2,
+  "titulo" : "Entrega 2",
+  "tipo" : "Apresentacao",
+  "data" : "2026-11-29",
+  "horario" : "01:27:56.570142500",
+  "disciplina" : 1,
+  "conteudos" : [ ]
+}, {
+  "idCompromisso" : 5,
+  "titulo" : "Teste após exclusão",
+  "tipo" : "Trabalho",
+  "data" : "2026-11-29",
+  "horario" : "02:27:00.847762300",
+  "disciplina" : 1,
+  "conteudos" : [ ]
+} ]

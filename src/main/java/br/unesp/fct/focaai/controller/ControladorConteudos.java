@@ -12,7 +12,7 @@ public class ControladorConteudos {
 		return null;
 	}
 
-	public ArrayList listarConteudosDisciplina(int disciplina) {
+	public ArrayList<Conteudo> listarConteudosDisciplina(int disciplina) {
 
 		CatalogoConteudos c = new CatalogoConteudos();
 
