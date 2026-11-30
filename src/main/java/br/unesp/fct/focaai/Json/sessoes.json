@@ -1,0 +1,18 @@
+[ {
+  "idSessao" : 2,
+  "data" : "2026-11-29",
+  "horarioInicio" : "19:38:33.851151",
+  "horarioTermino" : "19:38:33.851151",
+  "idDisciplina" : 2,
+  "idConteudo" : 3,
+  "materiais" : [ {
+    "titulo" : "Fundamentos",
+    "tipo" : "Teórico",
+    "qtdExercicios" : 1,
+    "qtdPaginas" : 1,
+    "idMaterial" : 2,
+    "idConteudo" : 3,
+    "nivelAssimilacao" : "NaoCompreendido"
+  } ],
+  "estado" : "Validada"
+} ]

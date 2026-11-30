@@ -1,0 +1,40 @@
+[ {
+  "idCompromisso" : 1,
+  "titulo" : "Entrega 1",
+  "tipo" : "Apresentacao",
+  "data" : "2026-11-29",
+  "horario" : "01:27:42.502893900",
+  "disciplina" : 1,
+  "conteudos" : [ ]
+}, {
+  "idCompromisso" : 2,
+  "titulo" : "Entrega 2",
+  "tipo" : "Apresentacao",
+  "data" : "2026-11-29",
+  "horario" : "01:27:56.570142500",
+  "disciplina" : 1,
+  "conteudos" : [ ]
+}, {
+  "idCompromisso" : 5,
+  "titulo" : "Teste após exclusão",
+  "tipo" : "Trabalho",
+  "data" : "2026-11-29",
+  "horario" : "02:27:00.847762300",
+  "disciplina" : 1,
+  "conteudos" : [ ]
+}, {
+  "idCompromisso" : 6,
+  "titulo" : "Prova Cálculo Numérico Avançado",
+  "tipo" : "Prova",
+  "data" : "2026-12-16",
+  "horario" : "08:00",
+  "disciplina" : 5,
+  "conteudos" : [ {
+    "idConteudo" : 7,
+    "idDisciplina" : 5,
+    "titulo" : "Resolução de Sistemas Lineares",
+    "percentualDeConclusao" : 0.0,
+    "statusDominio" : "NaoCompreendido",
+    "dataCadastro" : "2026-11-30T00:56:22.077509400"
+  } ]
+} ]
