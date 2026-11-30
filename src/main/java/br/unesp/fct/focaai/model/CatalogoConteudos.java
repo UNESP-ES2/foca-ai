@@ -76,6 +76,21 @@ public class CatalogoConteudos {
         return false;
     }
 
+    public void calcularPercentualAtualizarStatus(int idConteudo, ArrayList<Material> mats){
+        carregarJson();
+
+        for (Conteudo c: conteudos){
+            if (c.getIdConteudo() == idConteudo){
+                c.calcularPercentualConclusao(mats);
+                c.atualizarStatusDominio(mats);
+
+                break;
+            }
+        }
+
+        salvarJson();
+    }
+
     public void registrarConteudo(int disciplina, String titulo) {
         carregarJson();
 
@@ -171,7 +186,19 @@ public class CatalogoConteudos {
     public Boolean validarConteudo(int idConteudo, String disciplina) {
         carregarJson();
         
-        return null;
+        for (Conteudo c: conteudos){
+            if (c.getIdConteudo() == idConteudo){
+                CatalogoDisciplinas catalogoDisciplinas = new CatalogoDisciplinas();
+
+                Disciplina d = catalogoDisciplinas.buscarDisciplina(disciplina);
+
+                if (d.getIdDisciplina() == c.getIdDisciplina()){
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     // grava com integridade atômica -> evita que caso programa falhe, o disciplinas.json fique pela metade ou corrompido

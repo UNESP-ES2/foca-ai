@@ -35,6 +35,12 @@ public class ControladorDisciplina {
         }
     }
 
+    public boolean validarDisciplina(String Disciplina){
+        CatalogoDisciplinas catalogoDisciplinas = new CatalogoDisciplinas();
+
+        return catalogoDisciplinas.validarDisciplina(Disciplina);
+    }
+
     public void criarDisciplina(String nomeDisciplina) {
         catalogoDisciplinas.criarDisciplinas(nomeDisciplina);
     }

@@ -1,0 +1,17 @@
+[ {
+  "titulo" : "Lista de Exercicios",
+  "tipo" : "Prática",
+  "qtdExercicios" : 1,
+  "qtdPaginas" : 2,
+  "idMaterial" : 1,
+  "idConteudo" : 1,
+  "nivelAssimilacao" : "NaoCompreendido"
+}, {
+  "titulo" : "Fundamentos",
+  "tipo" : "Teórico",
+  "qtdExercicios" : 1,
+  "qtdPaginas" : 1,
+  "idMaterial" : 2,
+  "idConteudo" : 3,
+  "nivelAssimilacao" : "NaoCompreendido"
+} ]
