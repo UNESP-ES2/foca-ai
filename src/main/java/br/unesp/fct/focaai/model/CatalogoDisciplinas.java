@@ -52,6 +52,18 @@ public class CatalogoDisciplinas{
         return disciplinas;
     }
 
+    public boolean validarDisciplina(String Disciplina){
+        carregarJson();
+
+        for (Disciplina d: disciplinas){
+            if (d.getNome().equals(Disciplina)){
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public void setDisciplinas(ArrayList<Disciplina> disciplinas) {
         this.disciplinas = disciplinas;
     }

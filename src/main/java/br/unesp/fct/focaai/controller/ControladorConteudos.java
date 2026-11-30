@@ -70,7 +70,9 @@ public class ControladorConteudos {
 	}
 
 	public Boolean validarConteudo(int idConteudo, String disciplina) {
-		return null;
+		CatalogoConteudos catalogoConteudos = new CatalogoConteudos();
+
+		return catalogoConteudos.validarConteudo(idConteudo, disciplina);
 	}
 
 	public void cadastrarConteudo(int idDisciplina, String titulo) {

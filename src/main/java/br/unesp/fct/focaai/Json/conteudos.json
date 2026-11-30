@@ -12,4 +12,11 @@
   "percentualDeConclusao" : 0.0,
   "statusDominio" : "NaoCompreendido",
   "dataCadastro" : "2026-11-29T01:29:12.854843300"
+}, {
+  "idConteudo" : 3,
+  "idDisciplina" : 2,
+  "titulo" : "KMeans",
+  "percentualDeConclusao" : 100.0,
+  "statusDominio" : "Concluido",
+  "dataCadastro" : "2026-11-29T19:31:49.495261600"
 } ]

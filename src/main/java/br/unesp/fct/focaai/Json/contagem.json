@@ -6,5 +6,11 @@
   "contagem" : 5
 }, {
   "nome" : "Conteudo",
+  "contagem" : 3
+}, {
+  "nome" : "Material",
   "contagem" : 2
+}, {
+  "nome" : "Sessao",
+  "contagem" : 3
 } ]

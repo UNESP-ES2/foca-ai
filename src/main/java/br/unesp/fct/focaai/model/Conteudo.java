@@ -89,7 +89,8 @@ public class Conteudo {
         }
 
         if (materiais.size() != 0){
-            Double percentual = quantidade_de_materiais_concluido / materiais.size() * 100.0;
+            Double percentual = (double) quantidade_de_materiais_concluido / materiais.size() * 100.0;
+            percentual = Math.round(percentual * 100.0) / 100.0;
             setPercentualDeConclusao(percentual);
         }
         else {
@@ -101,6 +102,11 @@ public class Conteudo {
     public void atualizarStatusDominio(ArrayList<Material> materiais) {
 
         NivelAssimilacao n = NivelAssimilacao.Concluido;
+
+        if (materiais.isEmpty()) {
+            setStatusDominio(conversaoNivelStatus(NivelAssimilacao.NaoCompreendido));
+            return;
+        }
 
         for (Material m: materiais){
             if (m.getNivelAssimilacao() == NivelAssimilacao.Revisar){

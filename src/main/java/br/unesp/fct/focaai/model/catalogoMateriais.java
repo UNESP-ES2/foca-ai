@@ -134,8 +134,23 @@ public class catalogoMateriais {
         return null;
     }
 
-    public Boolean validarMateriais(ArrayList<Material> materiais) {
-        return null;
+    public Boolean validarMateriais(int idConteudo, ArrayList<Material> m) {
+        carregarJson();
+
+        if (m == null || m.size() == 0){
+            return false;
+        }
+
+        for (Material mats: m){
+
+            if (mats.getIdConteudo() != idConteudo){
+                return false;
+            }
+
+
+        }
+
+        return true;
     }
 
     public void calcularNivelAssimilacao(int idMaterial) {

@@ -84,12 +84,18 @@ public class controladorMateriais {
 
 	}
 
-	public Boolean validarMateriais(ArrayList<Material> materiais) {
-		return null;
+	public Boolean validarMateriais(int idConteudo, ArrayList<Material> materiais) {
+		catalogoMateriais catalogoMateriais = new catalogoMateriais();
+
+		return catalogoMateriais.validarMateriais(idConteudo, materiais);
 	}
 
+	///   // TODO: implementar na sprint de registros
 	public void calcularNivelAssimilacao(int idMaterial) {
 
+		///     // Depende de CatalogoRegistrosEstudo.buscarNivelAssimilacaoMaisRecente(idMaterial)
+		///     // RF6.26.1 - considera o registro mais recente das sessões validadas
+		///     // RF5.15.3 - se não houver registros, retorna "Não compreendido"
 	}
 
 	public Boolean verificarTotalMinimoRealizado(String titulo, int novoTotal) {

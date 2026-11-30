@@ -16,6 +16,8 @@ public class CatalogoRegistrosEstudo {
 		return null;
 	}
 
+
+	// TODO: implementar
 	public ArrayList<Material> excluirRegistrosDaSessao(int idSessao) {
 		return null;
 	}

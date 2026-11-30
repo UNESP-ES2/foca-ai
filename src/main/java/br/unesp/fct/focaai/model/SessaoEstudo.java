@@ -9,13 +9,13 @@ public class SessaoEstudo {
 
 	private int idSessao;
 
-	private LocalDate data;
+	private String data;
 
-	private LocalTime horarioInicio;
+	private String horarioInicio;
 
-	private LocalTime horarioTermino;
+	private String horarioTermino;
 
-	private String disciplina;
+	private int idDisciplina;
 
 	private int idConteudo;
 
@@ -23,48 +23,87 @@ public class SessaoEstudo {
 
 	private EstadoSessaoEstudo estado;
 
-	public void SessaoEstudo(LocalDate data, LocalTime horaInicio, LocalTime horaTermino, String disciplina, int conteudo, ArrayList<Material> materiais) {
+	public SessaoEstudo(){
 
+	}
+
+	public SessaoEstudo(int idSessao, LocalDate data, LocalTime horarioInicio, LocalTime horarioTermino, int disciplina, int idConteudo, ArrayList<Material> materiais) {
+		this.idSessao = idSessao;
+		this.data = data.toString();
+		this.horarioInicio = horarioInicio.toString();
+		this.horarioTermino = horarioTermino.toString();
+		this.idDisciplina = disciplina;
+		this.idConteudo = idConteudo;
+		this.materiais = materiais;
+		this.estado = EstadoSessaoEstudo.Agendada;
+	}
+
+	public void setIdSessao(int idSessao) {
+		this.idSessao = idSessao;
+	}
+
+	public void setData(String data) {
+		this.data = data;
+	}
+
+	public void setHorarioInicio(String horarioInicio) {
+		this.horarioInicio = horarioInicio;
+	}
+
+	public void setHorarioTermino(String horarioTermino) {
+		this.horarioTermino = horarioTermino;
+	}
+
+	public void setDisciplina(int disciplina) {
+		this.idDisciplina = disciplina;
+	}
+
+	public int getIdConteudo() {
+		return idConteudo;
+	}
+
+	public void setIdConteudo(int idConteudo) {
+		this.idConteudo = idConteudo;
+	}
+
+	public void setMateriais(ArrayList<Material> materiais) {
+		this.materiais = materiais;
+	}
+
+	public void setEstado(EstadoSessaoEstudo estado) {
+		this.estado = estado;
 	}
 
 	public int getIdSessao() {
-		return 0;
+		return idSessao;
 	}
 
-	public LocalDate getData() {
-		return null;
+	public String getData() {
+		return data;
 	}
 
-	public LocalTime getHorarioInicio() {
-		return null;
+	public String getHorarioInicio() {
+		return horarioInicio;
 	}
 
-	public LocalTime getHorarioTermino() {
-		return null;
+	public String getHorarioTermino() {
+		return horarioTermino;
 	}
 
-	public String getDisciplina() {
-		return null;
+	public int getIdDisciplina() {
+		return idDisciplina;
 	}
 
-	public int getConteudo() {
-		return 0;
+	public void setIdDisciplina(int idDisciplina) {
+		this.idDisciplina = idDisciplina;
 	}
 
 	public ArrayList<Material> getMateriais() {
-		return null;
+		return materiais;
 	}
 
 	public EstadoSessaoEstudo getEstado() {
-		return null;
-	}
-
-	public LocalDateTime getDataHoraInicio() {
-		return null;
-	}
-
-	public LocalDateTime getDataHoraTermino() {
-		return null;
+		return estado;
 	}
 
 	public void editarAgendamento(LocalDate data, LocalTime horarioInicio, LocalTime horarioTermino, int idDisciplina, int idConteudo, ArrayList<Material> materiais) {
@@ -95,8 +134,14 @@ public class SessaoEstudo {
 
 	}
 
-	public void editarSessao(int idSessao, String disciplina, int idConteudo, ArrayList<Material> materiais, LocalDate data, LocalTime horaInicio, LocalTime horaFim) {
-
+	public void editarSessao(int idSessao, int disciplina, int idConteudo, ArrayList<Material> materiais, LocalDate data, LocalTime horaInicio, LocalTime horaFim) {
+		this.idSessao = idSessao;
+		this.data = data.toString();
+		this.horarioInicio = horaInicio.toString();
+		this.horarioTermino = horaFim.toString();
+		this.idDisciplina = disciplina;
+		this.idConteudo = idConteudo;
+		this.materiais = materiais;
 	}
 
 }
