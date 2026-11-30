@@ -1,6 +1,7 @@
 package br.unesp.fct.focaai.view;
 
 import java.util.ArrayList;
+import java.util.function.Consumer;
 
 import br.unesp.fct.focaai.controller.ControladorDisciplina;
 import br.unesp.fct.focaai.model.Disciplina;
@@ -29,10 +30,16 @@ public class InterfaceModuloDisciplinas {
 	private Stage stagePrincipal;
 	private TableView<Disciplina> tabela;
 	private TextField campoBusca;
+	private Consumer<Disciplina> aoAbrirConteudos;
 
 	public InterfaceModuloDisciplinas(ControladorDisciplina controlador, Stage stage) {
+		this(controlador, stage, null);
+	}
+
+	public InterfaceModuloDisciplinas(ControladorDisciplina controlador, Stage stage, Consumer<Disciplina> aoAbrirConteudos) {
 		this.controladorDisciplina = controlador;
 		this.stagePrincipal = stage;
+		this.aoAbrirConteudos = aoAbrirConteudos;
 		this.formularioCadastroDisciplina = new FormularioCadastroDisciplina(controlador, stage,
 				this::listarDisciplinas);
 		this.formularioEdicaoDisciplina = new FormularioEdicaoDisciplina(controlador, stage, this::listarDisciplinas);
@@ -99,6 +106,16 @@ public class InterfaceModuloDisciplinas {
 		coluna.setCellValueFactory(disciplina -> new SimpleStringProperty(disciplina.getValue().getNome()));
 		tabela.getColumns().add(coluna);
 
+		tabela.setRowFactory(tv -> {
+			TableRow<Disciplina> row = new TableRow<>();
+			row.setOnMouseClicked(event -> {
+				if (event.getClickCount() == 2 && !row.isEmpty() && aoAbrirConteudos != null) {
+					aoAbrirConteudos.accept(row.getItem());
+				}
+			});
+			return row;
+		});
+
 		// Campo de busca
 		VBox placeholder = new VBox(10);
 		placeholder.setAlignment(Pos.CENTER);
@@ -157,6 +174,17 @@ public class InterfaceModuloDisciplinas {
 		// Horizontal Box - preenche os elementos de forma horizontal
 		// Vertical Box - preenche os elementos de forma vertical
 		HBox botoes = new HBox(10, btnCadastrar, btnEditar, btnExcluir);
+		if (aoAbrirConteudos != null) {
+			Button btnConteudos = new Button("📖 Conteúdos");
+			btnConteudos.getStyleClass().add("btn-secondary");
+			btnConteudos.setOnAction(e -> {
+				Disciplina selecionado = tabela.getSelectionModel().getSelectedItem();
+				if (selecionado != null) {
+					aoAbrirConteudos.accept(selecionado);
+				}
+			});
+			botoes.getChildren().add(btnConteudos);
+		}
 		HBox toolbar = new HBox(12, botoes, campoBusca);
 		toolbar.getStyleClass().add("toolbar-container");
 		toolbar.setAlignment(Pos.CENTER_LEFT);
@@ -172,6 +200,10 @@ public class InterfaceModuloDisciplinas {
 
 	public void selecionarOpcoesCadastro() {
 		formularioCadastroDisciplina.exibir();
+	}
+
+	public void recarregarDados() {
+		listarDisciplinas();
 	}
 
 	private void listarDisciplinas() {
