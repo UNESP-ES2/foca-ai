@@ -1,15 +1,15 @@
 [ {
   "nome" : "Disciplina",
-  "contagem" : 2
-}, {
-  "nome" : "Compromisso",
   "contagem" : 5
 }, {
+  "nome" : "Compromisso",
+  "contagem" : 6
+}, {
   "nome" : "Conteudo",
-  "contagem" : 3
+  "contagem" : 7
 }, {
   "nome" : "Material",
-  "contagem" : 2
+  "contagem" : 4
 }, {
   "nome" : "Sessao",
   "contagem" : 3

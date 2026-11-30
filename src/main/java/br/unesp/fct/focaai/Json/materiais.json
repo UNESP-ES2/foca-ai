@@ -14,4 +14,12 @@
   "idMaterial" : 2,
   "idConteudo" : 3,
   "nivelAssimilacao" : "NaoCompreendido"
+}, {
+  "titulo" : "Aula 06",
+  "tipo" : "Teórico",
+  "qtdExercicios" : 0,
+  "qtdPaginas" : 32,
+  "idMaterial" : 4,
+  "idConteudo" : 4,
+  "nivelAssimilacao" : "NaoCompreendido"
 } ]
