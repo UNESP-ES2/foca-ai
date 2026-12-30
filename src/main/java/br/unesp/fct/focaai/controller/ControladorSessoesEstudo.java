@@ -1,17 +1,69 @@
 package br.unesp.fct.focaai.controller;
 
-import br.unesp.fct.focaai.model.*;
-import br.unesp.fct.focaai.view.InterfaceApresentacaoPendencias;
-
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+
+import br.unesp.fct.focaai.model.CatalogoConteudos;
+import br.unesp.fct.focaai.model.CatalogoDisciplinas;
+import br.unesp.fct.focaai.model.CatalogoRegistrosEstudo;
+import br.unesp.fct.focaai.model.CatalogoSessoesEstudo;
+import br.unesp.fct.focaai.model.Conteudo;
+import br.unesp.fct.focaai.model.Disciplina;
+import br.unesp.fct.focaai.model.EstadoSessaoEstudo;
+import br.unesp.fct.focaai.model.Material;
+import br.unesp.fct.focaai.model.NivelAssimilacao;
+import br.unesp.fct.focaai.model.RegistroEstudoMaterial;
+import br.unesp.fct.focaai.model.SessaoEstudo;
+import br.unesp.fct.focaai.model.catalogoMateriais;
+
 
 public class ControladorSessoesEstudo {
 
 	private ControladorConteudos controladorConteudos;
 
 	private Conteudo[] conteudo;
+
+	// requisito de verificação periíodica de sessões pendentes
+	// ao iniciar -> delay 0
+	// a cada 10 min
+	// FEITO COM AUXÍLIO DE IA!!!!
+	private ScheduledExecutorService verificadorPeriodico;
+
+	public void iniciarVerificacaoPeriodicaSessoes() {
+    	iniciarVerificacaoPeriodicaSessoes(10, TimeUnit.MINUTES);
+	}
+
+	public void iniciarVerificacaoPeriodicaSessoes(long intervalo, TimeUnit unidade) {
+    if (verificadorPeriodico != null && !verificadorPeriodico.isShutdown()) {
+        return; // evita iniciar dois agendadores ao mesmo tempo
+    }
+
+    verificadorPeriodico = Executors.newSingleThreadScheduledExecutor(r -> {
+        Thread t = new Thread(r, "verificador-sessoes-pendentes");
+        t.setDaemon(true); // não impede o programa de fechar
+        return t;
+    });
+
+    verificadorPeriodico.scheduleAtFixedRate(() -> {
+        try {
+            CatalogoSessoesEstudo catalogo = new CatalogoSessoesEstudo();
+            catalogo.verificarEIncluirSessoesEncerradasSemDuplicidade();
+        } catch (Exception e) {
+            System.err.println("Erro na verificação periódica de sessões: " + e.getMessage());
+        }
+    }, 0, intervalo, unidade);
+}
+
+	public void pararVerificacaoPeriodicaSessoes() {
+		if (verificadorPeriodico != null && !verificadorPeriodico.isShutdown()) {
+			verificadorPeriodico.shutdownNow();
+		}
+	}
+
 
 	public Boolean validarSelecaoConteudoEMateriais(String disciplina, int idConteudo, ArrayList<Material> materiais) {
 		return null;
@@ -28,9 +80,13 @@ public class ControladorSessoesEstudo {
 	public void consultarSessoesPendentes() {
 		CatalogoSessoesEstudo catalogoSessoesEstudo = new CatalogoSessoesEstudo();
 
+		catalogoSessoesEstudo.verificarEIncluirSessoesEncerradasSemDuplicidade();
+
 		ArrayList<SessaoEstudo> sessoesPendentes = catalogoSessoesEstudo.consultarSessoesPendentes();
 
-		//InterfaceApresentacaoPendencias.apresentarPendencias(sessoesPendentes);
+
+		// TODO: apresentar sessões pendentes
+		// InterfaceApresentacaoPendencias.apresentarSessoes(sessoesPendentes);
 	}
 
 	public Boolean validarQuantidadeMateriais(ArrayList registrosMateriais) {
@@ -150,26 +206,50 @@ public class ControladorSessoesEstudo {
 		return controladorConteudos1.listarConteudosDisciplina(d.getIdDisciplina());
 	}
 
-	// TODO: próxima sprint(registros)
-	public void confirmarRealizacaoSessao(int idSessao, int duracaoReal, ArrayList<Material> materiaisEstudados, ArrayList<RegistroEstudoMaterial> registrosMateriais, ArrayList<NivelAssimilacao> niveisAssimilacao) {
 
+	public boolean confirmarRealizacaoSessao(int idSessao, int duracaoReal, ArrayList<Material> materiaisEstudados,
+ 		ArrayList<RegistroEstudoMaterial> registrosMateriais, ArrayList<NivelAssimilacao> niveisAssimilacao) {
+		
 		CatalogoRegistrosEstudo catalogoRegistrosEstudo = new CatalogoRegistrosEstudo();
 
-		//catalogoRegistrosEstudo.validarQuantidadesMateriais();
-		//catalogoRegistrosEstudo.registrarEstudoSessao();
+
+		if (!Boolean.TRUE.equals(catalogoRegistrosEstudo.validarQuantidadesMateriais(registrosMateriais))) {
+			return false;
+		}
 
 		CatalogoSessoesEstudo catalogoSessoesEstudo = new CatalogoSessoesEstudo();
+		SessaoEstudo s = catalogoSessoesEstudo.buscarSessao(idSessao);
+		if (s == null || s.getEstado() != EstadoSessaoEstudo.Pendente) {
+			return false;
+		}
+
+
+		catalogoRegistrosEstudo.registrarEstudoSessao(idSessao, duracaoReal, registrosMateriais);
+
 		catalogoSessoesEstudo.validarSessao(idSessao, duracaoReal, registrosMateriais, niveisAssimilacao);
 
-		SessaoEstudo s = catalogoSessoesEstudo.buscarSessao(idSessao);
+		
+		catalogoMateriais catMateriais = new catalogoMateriais();
+		for (int i = 0; i < registrosMateriais.size(); i++) {
+			RegistroEstudoMaterial reg = registrosMateriais.get(i);
+			NivelAssimilacao nivel = (reg.getNivelAssimilacao() != null)
+					? reg.getNivelAssimilacao()
+					: niveisAssimilacao.get(i);
+			catMateriais.atualizarNivelAssimilacao(reg.getIdMaterial(), nivel);
+		}
 
-		// função extra para que funcione
+		
+		ArrayList<Material> todosMateriaisDoConteudo = catMateriais.listarMateriais(s.getIdConteudo());
 		CatalogoConteudos catalogoConteudos = new CatalogoConteudos();
-		catalogoConteudos.calcularPercentualAtualizarStatus(s.getIdConteudo(), materiaisEstudados);
+		catalogoConteudos.calcularPercentualAtualizarStatus(s.getIdConteudo(), todosMateriaisDoConteudo);
+
+		return true;
 	}
 
 	public void registrarSessaoNaoRealizada(int idSessao) {
 
+		CatalogoSessoesEstudo s = new CatalogoSessoesEstudo();
+		s.excluirSessao(idSessao);
 	}
 
 	public void confirmarExclusaoSessao(int idSessao, boolean proceder) {

@@ -5,6 +5,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 
+import java.time.LocalDateTime;
 import java.io.File;
 import java.io.IOException;
 import java.time.LocalDate;
@@ -166,7 +167,29 @@ public class CatalogoSessoesEstudo {
 	}
 
 	public void verificarEIncluirSessoesEncerradasSemDuplicidade() {
+		carregarJson();
 
+		LocalDateTime agora = LocalDateTime.now();
+		boolean alterou = false;
+
+		for (SessaoEstudo s : sessoesDeEstudo) {
+			// Só considera sessões ainda Agendadas (não duplica Pendentes nem mexe em Validadas)
+			if (s.getEstado() == EstadoSessaoEstudo.Agendada) {
+				LocalDate data = LocalDate.parse(s.getData());
+				LocalTime horaTermino = LocalTime.parse(s.getHorarioTermino());
+				LocalDateTime termino = LocalDateTime.of(data, horaTermino);
+
+				// Horário de término atingido (agora >= termino)
+				if (!agora.isBefore(termino)) {
+					s.setEstado(EstadoSessaoEstudo.Pendente);
+					alterou = true;
+				}
+			}
+		}
+
+		if (alterou) {
+			salvarJson();
+		}
 	}
 
 	public SessaoEstudo buscarSessao(int idSessao){

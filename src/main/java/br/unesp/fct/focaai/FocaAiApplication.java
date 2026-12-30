@@ -13,6 +13,8 @@ import javafx.stage.Stage;
 
 public class FocaAiApplication extends Application{
 
+    private ControladorSessoesEstudo controladorSessoesEstudo;
+
     @Override
     public void start(Stage stage) {
         // Instancia o catálogo e dispara a carga dos dados do JSON
@@ -24,7 +26,10 @@ public class FocaAiApplication extends Application{
         ControladorConteudos controladorConteudos = new ControladorConteudos();
         controladorMateriais controladorMateriais = new controladorMateriais();
         ControladorCompromisso controladorCompromisso = new ControladorCompromisso();
-        ControladorSessoesEstudo controladorSessoesEstudo = new ControladorSessoesEstudo();
+        this.controladorSessoesEstudo = new ControladorSessoesEstudo();
+
+        // verificar ao iniciar e repete a verificação a cada 10 min
+        this.controladorSessoesEstudo.iniciarVerificacaoPeriodicaSessoes();
 
         // Inicializa a interface principal com navegação entre os módulos
         InterfaceModuloInicial telaInicial = new InterfaceModuloInicial(
@@ -35,5 +40,15 @@ public class FocaAiApplication extends Application{
                 controladorSessoesEstudo
         );
         telaInicial.exibir(stage);
+    }
+
+
+    // interromper a verificação das sessões pendentes
+    @Override
+    public void stop() {
+        if (this.controladorSessoesEstudo != null) {
+            this.controladorSessoesEstudo.pararVerificacaoPeriodicaSessoes();
+    }
+
     }
 }

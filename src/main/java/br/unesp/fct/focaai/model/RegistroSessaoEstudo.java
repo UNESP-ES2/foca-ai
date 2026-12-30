@@ -11,40 +11,69 @@ public class RegistroSessaoEstudo {
 
 	private int duracaoRealMinutos;
 
-	private LocalDateTime dataValidacao;
+	private String dataValidacao;
 
-	private ArrayList registrosMateriais;
+	private ArrayList<RegistroEstudoMaterial> registrosMateriais = new ArrayList<>();
 
-	public void RegistroSessaoEstudo(int idRegistroSessao, int idSessao, int duracaoRealMinutos, LocalDateTime dataValidacao) {
-
+	public RegistroSessaoEstudo(){
 	}
 
-	public int getIdRegistroSessao() {
-		return 0;
-	}
+	public RegistroSessaoEstudo(int idRegistroSessao, int idSessao, int duracaoRealMinutos, LocalDateTime dataValidacao) {
+        this.idRegistroSessao = idRegistroSessao;
+        this.idSessao = idSessao;
+        this.duracaoRealMinutos = duracaoRealMinutos;
+        this.dataValidacao = (dataValidacao != null) ? dataValidacao.toString() : LocalDateTime.now().toString();
+        this.registrosMateriais = new ArrayList<>();
+    }
 
-	public int getIdSessao() {
-		return 0;
-	}
+    public int getIdRegistroSessao() {
+        return idRegistroSessao;
+    }
 
-	public int getDuracaoRealMinutos() {
-		return 0;
-	}
+    public void setIdRegistroSessao(int idRegistroSessao) {
+        this.idRegistroSessao = idRegistroSessao;
+    }
 
-	public LocalDateTime getDataValidacao() {
-		return null;
-	}
+    public int getIdSessao() {
+        return idSessao;
+    }
 
-	public ArrayList getRegistrosMateriais() {
-		return null;
-	}
+    public void setIdSessao(int idSessao) {
+        this.idSessao = idSessao;
+    }
 
-	public void adicionarRegistroMaterial(RegistroEstudoMaterial registro) {
+    public int getDuracaoRealMinutos() {
+        return duracaoRealMinutos;
+    }
 
-	}
+    public void setDuracaoRealMinutos(int duracaoRealMinutos) {
+        this.duracaoRealMinutos = duracaoRealMinutos;
+    }
 
-	public void removerRegistroMaterial(int idMaterial) {
+    public String getDataValidacao() {
+        return dataValidacao;
+    }
 
-	}
+    public void setDataValidacao(String dataValidacao) {
+        this.dataValidacao = dataValidacao;
+    }
+
+    public ArrayList<RegistroEstudoMaterial> getRegistrosMateriais() {
+        return registrosMateriais;
+    }
+
+    public void setRegistrosMateriais(ArrayList<RegistroEstudoMaterial> registrosMateriais) {
+        this.registrosMateriais = (registrosMateriais != null) ? registrosMateriais : new ArrayList<>();
+    }
+
+    public void adicionarRegistroMaterial(RegistroEstudoMaterial registro) {
+        if (registro != null) {
+            this.registrosMateriais.add(registro);
+        }
+    }
+
+    public void removerRegistroMaterial(int idMaterial) {
+        this.registrosMateriais.removeIf(r -> r.getIdMaterial() == idMaterial);
+    }
 
 }

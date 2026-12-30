@@ -1,18 +1,19 @@
 [ {
+  "idSessao" : 1,
+  "data" : "2026-12-29",
+  "horarioInicio" : "10:00",
+  "horarioTermino" : "11:00",
+  "idDisciplina" : 1,
+  "idConteudo" : 1,
+  "materiais" : [ ],
+  "estado" : "Pendente"
+}, {
   "idSessao" : 2,
-  "data" : "2026-11-29",
-  "horarioInicio" : "19:38:33.851151",
-  "horarioTermino" : "19:38:33.851151",
-  "idDisciplina" : 2,
-  "idConteudo" : 3,
-  "materiais" : [ {
-    "titulo" : "Fundamentos",
-    "tipo" : "Teórico",
-    "qtdExercicios" : 1,
-    "qtdPaginas" : 1,
-    "idMaterial" : 2,
-    "idConteudo" : 3,
-    "nivelAssimilacao" : "NaoCompreendido"
-  } ],
-  "estado" : "Validada"
+  "data" : "2026-12-29",
+  "horarioInicio" : "12:00",
+  "horarioTermino" : "13:00",
+  "idDisciplina" : 1,
+  "idConteudo" : 1,
+  "materiais" : [ ],
+  "estado" : "Pendente"
 } ]

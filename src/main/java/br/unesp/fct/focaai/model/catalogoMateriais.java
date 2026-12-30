@@ -57,6 +57,31 @@ public class catalogoMateriais {
         return m;
     }
 
+    public Material buscarMaterialPorId(int idMaterial) {
+        carregarJson();
+
+        for (Material m : materiais) {
+            if (m.getIdMaterial() == idMaterial) {
+                return m;
+            }
+        }
+
+        return null;
+    }
+
+    public void atualizarNivelAssimilacao(int idMaterial, NivelAssimilacao novoNivel) {
+        carregarJson();
+
+        for (Material m : materiais) {
+            if (m.getIdMaterial() == idMaterial) {
+                m.setNivelAssimilacao(novoNivel);
+                break;
+            }
+        }
+
+        salvarJson();
+    }
+
     public void editarMaterial(String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
 
     }
