@@ -259,22 +259,29 @@ public class ControladorSessoesEstudo {
 
 			// funcao extra criada para se adequar aos diagramas
 			SessaoEstudo s = catalogoSessoesEstudo.buscarSessao(idSessao);
+
+
+			if (s == null) {
+            	return;
+        	}
+
+
 			if (s.getEstado() == EstadoSessaoEstudo.Validada){
 				CatalogoRegistrosEstudo catalogoRegistrosEstudo = new CatalogoRegistrosEstudo();
 
-				// proxima sprint
+				
 				ArrayList<Material> mats = catalogoRegistrosEstudo.excluirRegistrosDaSessao(idSessao);
 
-				for (Material m : mats){
-					controladorMateriais controladorMateriais = new controladorMateriais();
+				controladorMateriais controladorMateriais = new controladorMateriais();
 
-					// proxima sprint
+				for (Material m : mats){
+				
 					controladorMateriais.calcularNivelAssimilacao(m.getIdMaterial());
 				}
 
-
+				ArrayList<Material> todosMateriaisConteudo = controladorMateriais.listarMateriaisConteudo(s.getIdConteudo());
 				CatalogoConteudos catalogoConteudos = new CatalogoConteudos();
-				catalogoConteudos.calcularPercentualAtualizarStatus(s.getIdConteudo(), mats);
+				catalogoConteudos.calcularPercentualAtualizarStatus(s.getIdConteudo(), todosMateriaisConteudo);
 			}
 
 			catalogoSessoesEstudo.excluirSessao(idSessao);

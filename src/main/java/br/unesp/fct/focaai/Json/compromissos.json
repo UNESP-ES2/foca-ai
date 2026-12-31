@@ -1,0 +1,25 @@
+[ {
+  "idCompromisso" : 1,
+  "titulo" : "Entrega Hoje",
+  "tipo" : "Trabalho",
+  "data" : "2026-12-31",
+  "horario" : "18:00",
+  "disciplina" : 1,
+  "conteudos" : [ ]
+}, {
+  "idCompromisso" : 2,
+  "titulo" : "Apresentacao 7 dias",
+  "tipo" : "Apresentacao",
+  "data" : "2027-01-07",
+  "horario" : "10:00",
+  "disciplina" : 1,
+  "conteudos" : [ ]
+}, {
+  "idCompromisso" : 3,
+  "titulo" : "Evento 8 dias",
+  "tipo" : "Outro",
+  "data" : "2027-01-08",
+  "horario" : "14:00",
+  "disciplina" : 1,
+  "conteudos" : [ ]
+} ]

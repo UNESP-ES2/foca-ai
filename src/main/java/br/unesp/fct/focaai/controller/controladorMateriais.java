@@ -1,10 +1,11 @@
 package br.unesp.fct.focaai.controller;
 
-import br.unesp.fct.focaai.model.CatalogoConteudos;
+import java.util.ArrayList;
+
 import br.unesp.fct.focaai.model.CatalogoRegistrosEstudo;
+import br.unesp.fct.focaai.model.CatalogoSessoesEstudo;
 import br.unesp.fct.focaai.model.Material;
 import br.unesp.fct.focaai.model.catalogoMateriais;
-import java.util.ArrayList;
 
 public class controladorMateriais {
 
@@ -55,16 +56,20 @@ public class controladorMateriais {
 
 	}
 
-	// TODO: como ainda não tem sessão de estudo, a função excluirRegistrosDoMaterial() não foi implementada
 	public void confirmarExclusaoMaterial(int idMaterial, boolean proceder) {
 
 		CatalogoRegistrosEstudo catalogoRegistrosEstudo = new CatalogoRegistrosEstudo();
 		catalogoMateriais catalogoMateriais = new catalogoMateriais();
+		CatalogoSessoesEstudo catalogoSessoesEstudo = new CatalogoSessoesEstudo();
 
 		if (proceder == true){
 
-			// implementar
 			catalogoRegistrosEstudo.excluirRegistrosDoMaterial(idMaterial);
+
+			ArrayList<Integer> sessoesExcluidas = catalogoSessoesEstudo.desvincularOuExcluirSessoesDoMaterial(idMaterial);
+			for (int idSessaoExcluida : sessoesExcluidas) {
+				catalogoRegistrosEstudo.excluirRegistrosDaSessao(idSessaoExcluida);
+			}
 
 			catalogoMateriais.excluirMaterial(idMaterial);
 		}
@@ -90,12 +95,12 @@ public class controladorMateriais {
 		return catalogoMateriais.validarMateriais(idConteudo, materiais);
 	}
 
-	///   // TODO: implementar na sprint de registros
+	
 	public void calcularNivelAssimilacao(int idMaterial) {
 
-		///     // Depende de CatalogoRegistrosEstudo.buscarNivelAssimilacaoMaisRecente(idMaterial)
-		///     // RF6.26.1 - considera o registro mais recente das sessões validadas
-		///     // RF5.15.3 - se não houver registros, retorna "Não compreendido"
+		catalogoMateriais catalogo = new catalogoMateriais();
+    	catalogo.calcularNivelAssimilacao(idMaterial);
+	
 	}
 
 	public Boolean verificarTotalMinimoRealizado(String titulo, int novoTotal) {

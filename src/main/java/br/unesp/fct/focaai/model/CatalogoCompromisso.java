@@ -86,6 +86,7 @@ public class CatalogoCompromisso {
 		for (Compromisso c: compromissos){
 			if (c.getIdCompromisso() == idCompromisso){
 				compromissos.remove(c);
+				break;
 			}
 		}
 		salvarJson();

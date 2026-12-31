@@ -1,8 +1,9 @@
 package br.unesp.fct.focaai.controller;
 
+import java.util.ArrayList;
+
 import br.unesp.fct.focaai.model.CatalogoDisciplinas;
 import br.unesp.fct.focaai.model.Disciplina;
-import java.util.ArrayList;
 
 public class ControladorDisciplina {
 
@@ -71,9 +72,8 @@ public class ControladorDisciplina {
         }
     }
 
-    // TODO: função ainda não completa, pois 'registros' não é dessa sprint
-    public void excluirDisciplina(Disciplina disciplinaParaExclusao) {
-        catalogoDisciplinas.verificarRegistrosSessoes(disciplinaParaExclusao);
+    public boolean excluirDisciplina(Disciplina disciplinaParaExclusao) {
+        return catalogoDisciplinas.verificarRegistrosSessoes(disciplinaParaExclusao);
     }
 
     public boolean verificarNomeJaExiste(String nome){

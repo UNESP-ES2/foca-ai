@@ -8,6 +8,12 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import java.time.LocalDateTime;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.HashSet;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Set;
 
 public class CatalogoRegistrosEstudo {
 
@@ -177,13 +183,90 @@ public class CatalogoRegistrosEstudo {
         return registroSessao;
     }
 
-    // TODO: implementar
-    public ArrayList<Material> excluirRegistrosDaSessao(int idSessao) {
-        return null;
+    public NivelAssimilacao buscarNivelAssimilacaoMaisRecente(int idMaterial) {
+        carregarJson();
+
+        CatalogoSessoesEstudo catSessoes = new CatalogoSessoesEstudo();
+        Map<Integer, SessaoEstudo> sessoesPorId = new HashMap<>();
+        for (SessaoEstudo s : catSessoes.recuperarSessoes()) {
+            sessoesPorId.put(s.getIdSessao(), s);
+        }
+
+        NivelAssimilacao nivelMaisRecente = NivelAssimilacao.NaoCompreendido;
+        LocalDateTime maiorDataAgendada = null;
+        LocalDateTime maiorDataValidacao = null;
+
+        for (RegistroSessaoEstudo rs : registrosSessoes) {
+            if (rs.getRegistrosMateriais() == null) continue;
+
+            SessaoEstudo sessao = sessoesPorId.get(rs.getIdSessao());
+            LocalDateTime dataValidacao = (rs.getDataValidacao() != null && !rs.getDataValidacao().isBlank())
+                    ? LocalDateTime.parse(rs.getDataValidacao())
+                    : LocalDateTime.MIN;
+
+            LocalDateTime dataAgendada;
+            if (sessao != null && sessao.getData() != null && sessao.getHorarioInicio() != null) {
+                dataAgendada = LocalDateTime.of(
+                        LocalDate.parse(sessao.getData()),
+                        LocalTime.parse(sessao.getHorarioInicio())
+                );
+            } else {
+                dataAgendada = dataValidacao;
+            }
+
+            for (RegistroEstudoMaterial rm : rs.getRegistrosMateriais()) {
+                if (rm.getIdMaterial() == idMaterial && rm.getNivelAssimilacao() != null) {
+                    boolean ehMaisRecente = (maiorDataAgendada == null)
+                            || dataAgendada.isAfter(maiorDataAgendada)
+                            || (dataAgendada.isEqual(maiorDataAgendada) && dataValidacao.isAfter(maiorDataValidacao));
+
+                    if (ehMaisRecente) {
+                        maiorDataAgendada = dataAgendada;
+                        maiorDataValidacao = dataValidacao;
+                        nivelMaisRecente = rm.getNivelAssimilacao();
+                    }
+                }
+            }
+        }
+
+        return nivelMaisRecente;
     }
 
-    // TODO: implementar
+    public ArrayList<Material> excluirRegistrosDaSessao(int idSessao) {
+        carregarJson();
+
+        ArrayList<Material> materiaisAfetados = new ArrayList<>();
+        Set<Integer> idsAdicionados = new HashSet<>();
+        catalogoMateriais catMateriais = new catalogoMateriais();
+
+        for (RegistroSessaoEstudo rs : registrosSessoes) {
+            if (rs.getIdSessao() == idSessao && rs.getRegistrosMateriais() != null) {
+                for (RegistroEstudoMaterial rm : rs.getRegistrosMateriais()) {
+                    if (idsAdicionados.add(rm.getIdMaterial())) {
+                        Material m = catMateriais.buscarMaterialPorId(rm.getIdMaterial());
+                        if (m != null) {
+                            materiaisAfetados.add(m);
+                        }
+                    }
+                }
+            }
+        }
+
+        registrosSessoes.removeIf(rs -> rs.getIdSessao() == idSessao);
+        salvarJson();
+
+        return materiaisAfetados;
+    }
+
+    
     public void excluirRegistrosDoMaterial(int idMaterial) {
+        carregarJson();
+
+        for (RegistroSessaoEstudo rs : registrosSessoes) {
+            rs.removerRegistroMaterial(idMaterial);
+        }
+
+        salvarJson();
     }
 
     public void salvarJson() {

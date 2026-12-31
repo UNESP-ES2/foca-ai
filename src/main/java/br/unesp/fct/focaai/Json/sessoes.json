@@ -5,22 +5,24 @@
   "horarioTermino" : "10:00",
   "idDisciplina" : 1,
   "idConteudo" : 1,
-  "materiais" : [ {
-    "titulo" : "Lista Exercicios",
-    "tipo" : "Prático",
-    "qtdExercicios" : 30,
-    "qtdPaginas" : 0,
-    "idMaterial" : 1,
-    "idConteudo" : 1,
-    "nivelAssimilacao" : "NaoCompreendido"
-  }, {
-    "titulo" : "Apostila Teoria",
-    "tipo" : "Teórico",
-    "qtdExercicios" : 0,
-    "qtdPaginas" : 50,
-    "idMaterial" : 2,
-    "idConteudo" : 1,
-    "nivelAssimilacao" : "NaoCompreendido"
-  } ],
+  "materiais" : [ ],
+  "estado" : "Agendada"
+}, {
+  "idSessao" : 2,
+  "data" : "2026-12-31",
+  "horarioInicio" : "11:00",
+  "horarioTermino" : "12:00",
+  "idDisciplina" : 1,
+  "idConteudo" : 1,
+  "materiais" : [ ],
   "estado" : "Validada"
+}, {
+  "idSessao" : 3,
+  "data" : "2027-01-07",
+  "horarioInicio" : "15:00",
+  "horarioTermino" : "16:00",
+  "idDisciplina" : 1,
+  "idConteudo" : 1,
+  "materiais" : [ ],
+  "estado" : "Pendente"
 } ]

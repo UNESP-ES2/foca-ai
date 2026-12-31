@@ -7,27 +7,34 @@ import java.util.ArrayList;
 public class ProgramacaoCalendario {
 
 	private LocalDate periodoReferencia;
+	private ArrayList<Compromisso> compromissos;
+    private ArrayList<SessaoEstudo> sessoes;
+    private ArrayList<Compromisso> compromissosEmAlerta;
 
-	private ArrayList compromissos;
+	public ProgramacaoCalendario(LocalDate periodoReferencia,
+                                 ArrayList<Compromisso> compromissos,
+                                 ArrayList<SessaoEstudo> sessoes,
+                                 ArrayList<Compromisso> compromissosEmAlerta) {
+        this.periodoReferencia = periodoReferencia;
+        this.compromissos = (compromissos != null) ? compromissos : new ArrayList<>();
+        this.sessoes = (sessoes != null) ? sessoes : new ArrayList<>();
+        this.compromissosEmAlerta = (compromissosEmAlerta != null) ? compromissosEmAlerta : new ArrayList<>();
+    }
 
-	private ArrayList sessoes;
+	public LocalDate getPeriodoReferencia() {
+        return periodoReferencia;
+    }
 
-	private ArrayList compromissosEmAlerta;
+    public ArrayList<Compromisso> getCompromissos() {
+        return compromissos;
+    }
 
-	public ProgramacaoCalendario ProgramacaoCalendario(LocalDate periodoReferencia, ArrayList compromissos, ArrayList sessoes, ArrayList compromissosEmAlerta) {
-		return null;
-	}
+    public ArrayList<SessaoEstudo> getSessoes() {
+        return sessoes;
+    }
 
-	public ArrayList getCompromissos() {
-		return null;
-	}
-
-	public ArrayList getSessoes() {
-		return null;
-	}
-
-	public ArrayList getCompromissosEmAlerta() {
-		return null;
-	}
+    public ArrayList<Compromisso> getCompromissosEmAlerta() {
+        return compromissosEmAlerta;
+    }
 
 }

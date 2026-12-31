@@ -179,7 +179,19 @@ public class catalogoMateriais {
     }
 
     public void calcularNivelAssimilacao(int idMaterial) {
+        carregarJson();
 
+        CatalogoRegistrosEstudo catalogoRegistros = new CatalogoRegistrosEstudo();
+        NivelAssimilacao nivelRecalculado = catalogoRegistros.buscarNivelAssimilacaoMaisRecente(idMaterial);
+
+        for (Material m : materiais) {
+            if (m.getIdMaterial() == idMaterial) {
+                m.setNivelAssimilacao(nivelRecalculado);
+                break;
+            }
+        }
+
+        salvarJson();
     }
 
     public Material registrarMaterial(int idConteudo, String titulo, String tipo, int qtdExercicios, int qtdPaginas) {

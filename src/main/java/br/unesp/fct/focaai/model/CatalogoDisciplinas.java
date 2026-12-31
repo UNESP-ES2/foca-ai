@@ -146,28 +146,66 @@ public class CatalogoDisciplinas{
     
     
     public Disciplina excluirDisciplina (Disciplina disciplina){
-        // precisa ler para manter atualizado!
         carregarJson();
-        
-        Disciplina removida = null;
-        
-        if (disciplina == null){
+
+        if (disciplina == null) {
             return null;
         }
-        
-        for (Disciplina d: disciplinas){
-            if (disciplina.getNome().equals(d.getNome())){
+
+        Disciplina removida = null;
+
+        for (Disciplina d : disciplinas) {
+            if (disciplina.getNome().equals(d.getNome())) {
                 removida = d;
-                
                 disciplinas.remove(d);
-                
                 break;
             }
         }
-        
-        // após remover da lista, deve-se reescrever o Json!
+
+        if (removida == null) {
+            return null;
+        }
+
+        // Salva disciplinas.json
         salvarJson();
-        
+
+        // RF1.7.3: só aciona deleção em cascata se houver registros vinculados
+        if (verificarRegistrosSessoes(removida)) {
+            int idDisciplina = removida.getIdDisciplina();
+
+            // 1. Excluir sessões e seus registros de estudo
+            CatalogoSessoesEstudo catSessoes = new CatalogoSessoesEstudo();
+            CatalogoRegistrosEstudo catRegistros = new CatalogoRegistrosEstudo();
+            ArrayList<SessaoEstudo> sessoes = new ArrayList<>(catSessoes.recuperarSessoes());
+            for (SessaoEstudo s : sessoes) {
+                if (s.getIdDisciplina() == idDisciplina) {
+                    catRegistros.excluirRegistrosDaSessao(s.getIdSessao());
+                    catSessoes.excluirSessao(s.getIdSessao());
+                }
+            }
+
+            // 2. Excluir compromissos acadêmicos da disciplina
+            CatalogoCompromisso catCompromissos = new CatalogoCompromisso();
+            ArrayList<Compromisso> compromissos = new ArrayList<>(catCompromissos.recuperarCompromissos());
+            for (Compromisso comp : compromissos) {
+                if (comp.getDisciplina() == idDisciplina) {
+                    catCompromissos.excluirCompromisso(comp.getIdCompromisso());
+                }
+            }
+
+            // 3. Excluir materiais e conteúdos da disciplina
+            CatalogoConteudos catConteudos = new CatalogoConteudos();
+            catalogoMateriais catMateriais = new catalogoMateriais();
+            ArrayList<Conteudo> conteudos = catConteudos.listarConteudosDisciplina(idDisciplina);
+            for (Conteudo c : conteudos) {
+                ArrayList<Material> mats = catMateriais.listarMateriais(c.getIdConteudo());
+                for (Material m : mats) {
+                    catMateriais.excluirMaterial(m.getIdMaterial());
+                }
+                catConteudos.excluirConteudo(c.getIdConteudo());
+            }
+        }
+
         return removida;
     }
     
@@ -196,19 +234,34 @@ public class CatalogoDisciplinas{
         return false;
     }
     
-    
-    // TODO
-    // parâmetro: Object registros (PRÓXIMA SPRINT)
     public boolean verificarRegistrosSessoes (Disciplina disciplinaParaExclusao){
         
-        // precisa ler para manter atualizado!
-        carregarJson();
-        
-        // como nessa sprint nn temos 'registros'
-        // ENTRETANTO, no futuro ela nn puxará os registros!
-        
+        if (disciplinaParaExclusao == null) {
+        return false;
+    }
 
-        return true;
+        int idDisciplina = disciplinaParaExclusao.getIdDisciplina();
+
+        CatalogoConteudos catConteudos = new CatalogoConteudos();
+        if (!catConteudos.listarConteudosDisciplina(idDisciplina).isEmpty()) {
+            return true;
+        }
+
+        CatalogoCompromisso catCompromissos = new CatalogoCompromisso();
+        for (Compromisso comp : catCompromissos.recuperarCompromissos()) {
+            if (comp.getDisciplina() == idDisciplina) {
+                return true;
+            }
+        }
+
+        CatalogoSessoesEstudo catSessoes = new CatalogoSessoesEstudo();
+        for (SessaoEstudo s : catSessoes.recuperarSessoes()) {
+            if (s.getIdDisciplina() == idDisciplina) {
+                return true;
+            }
+        }
+
+        return false;
     }
     
     

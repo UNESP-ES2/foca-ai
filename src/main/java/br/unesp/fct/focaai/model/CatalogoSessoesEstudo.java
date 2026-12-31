@@ -152,6 +152,47 @@ public class CatalogoSessoesEstudo {
 		salvarJson();
 	}
 
+	// função auxiliar
+	// desvincula o material de sesses com outros materiais e exclui sessoes em que ele era o único
+	public ArrayList<Integer> desvincularOuExcluirSessoesDoMaterial(int idMaterial) {
+		carregarJson();
+
+		ArrayList<Integer> sessoesExcluidas = new ArrayList<>();
+		boolean alterou = false;
+
+		java.util.Iterator<SessaoEstudo> it = sessoesDeEstudo.iterator();
+		while (it.hasNext()) {
+			SessaoEstudo s = it.next();
+			if (s.getMateriais() == null) continue;
+
+			boolean possuiMaterial = false;
+			for (Material m : s.getMateriais()) {
+				if (m.getIdMaterial() == idMaterial) {
+					possuiMaterial = true;
+					break;
+				}
+			}
+
+			if (possuiMaterial) {
+				if (s.getMateriais().size() == 1) {
+					// Era o único material vinculado -> exclui a sessão em cascata
+					sessoesExcluidas.add(s.getIdSessao());
+					it.remove();
+				} else {
+					// Possui outros materiais -> apenas desvincula este material
+					s.getMateriais().removeIf(m -> m.getIdMaterial() == idMaterial);
+				}
+				alterou = true;
+			}
+		}
+
+		if (alterou) {
+			salvarJson();
+		}
+
+		return sessoesExcluidas;
+	}
+
 	public void excluirSessao(int idSessao) {
 		carregarJson();
 
