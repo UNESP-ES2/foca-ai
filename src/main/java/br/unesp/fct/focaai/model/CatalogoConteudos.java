@@ -47,7 +47,8 @@ public class CatalogoConteudos {
     }
 
     public ArrayList listarConteudos() {
-        return null;
+        carregarJson();
+        return conteudos;
     }
 
     public void excluirConteudo(int idConteudo) {

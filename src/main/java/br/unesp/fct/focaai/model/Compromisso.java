@@ -95,11 +95,11 @@ public class Compromisso {
 		this.disciplina = disciplina;
 	}
 
-	public ArrayList getConteudos() {
-		return conteudos;
+	public ArrayList<Conteudo> getConteudos() {
+    	return conteudos;
 	}
 
-	public void setConteudos(ArrayList conteudos) {
+	public void setConteudos(ArrayList<Conteudo> conteudos) {
 		this.conteudos = conteudos;
 	}
 }

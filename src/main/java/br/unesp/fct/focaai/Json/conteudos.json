@@ -1,0 +1,36 @@
+[ {
+  "idConteudo" : 1,
+  "idDisciplina" : 1,
+  "titulo" : "Grafos",
+  "percentualDeConclusao" : 0.0,
+  "statusDominio" : "NaoCompreendido",
+  "dataCadastro" : "2026-12-31T11:24:01.178416600"
+}, {
+  "idConteudo" : 2,
+  "idDisciplina" : 1,
+  "titulo" : "Pilhas",
+  "percentualDeConclusao" : 0.0,
+  "statusDominio" : "NaoCompreendido",
+  "dataCadastro" : "2026-12-31T11:24:01.360811600"
+}, {
+  "idConteudo" : 3,
+  "idDisciplina" : 1,
+  "titulo" : "Filas",
+  "percentualDeConclusao" : 0.0,
+  "statusDominio" : "NaoCompreendido",
+  "dataCadastro" : "2026-12-31T11:24:01.547874300"
+}, {
+  "idConteudo" : 4,
+  "idDisciplina" : 1,
+  "titulo" : "Listas",
+  "percentualDeConclusao" : 0.0,
+  "statusDominio" : "NaoCompreendido",
+  "dataCadastro" : "2026-12-31T11:24:01.755784"
+}, {
+  "idConteudo" : 5,
+  "idDisciplina" : 1,
+  "titulo" : "Arvores",
+  "percentualDeConclusao" : 0.0,
+  "statusDominio" : "NaoCompreendido",
+  "dataCadastro" : "2026-12-31T11:24:01.948910300"
+} ]

@@ -4,6 +4,7 @@ import br.unesp.fct.focaai.controller.ControladorCompromisso;
 import br.unesp.fct.focaai.controller.ControladorConteudos;
 import br.unesp.fct.focaai.controller.ControladorDisciplina;
 import br.unesp.fct.focaai.controller.ControladorSessoesEstudo;
+import br.unesp.fct.focaai.controller.ControladorSugestoes;
 import br.unesp.fct.focaai.controller.controladorMateriais;
 import br.unesp.fct.focaai.model.CatalogoDisciplinas;
 import br.unesp.fct.focaai.view.InterfaceModuloInicial;
@@ -26,10 +27,14 @@ public class FocaAiApplication extends Application{
         ControladorConteudos controladorConteudos = new ControladorConteudos();
         controladorMateriais controladorMateriais = new controladorMateriais();
         ControladorCompromisso controladorCompromisso = new ControladorCompromisso();
+        ControladorSugestoes controladorSugestoes = new ControladorSugestoes();
         this.controladorSessoesEstudo = new ControladorSessoesEstudo();
 
         // verificar ao iniciar e repete a verificação a cada 10 min
         this.controladorSessoesEstudo.iniciarVerificacaoPeriodicaSessoes();
+
+        // recálculo das sugestões ao inicializar
+        controladorSugestoes.gerarSugestoesEstudo();
 
         // Inicializa a interface principal com navegação entre os módulos
         InterfaceModuloInicial telaInicial = new InterfaceModuloInicial(

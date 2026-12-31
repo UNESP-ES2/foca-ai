@@ -12,24 +12,28 @@ public class SugestaoEstudo {
 
 	private LocalDate dataProvaMaisProxima;
 
-	public SugestaoEstudo SugestaoEstudo(Conteudo conteudo, double indicePrioridade, boolean temProvaFutura, LocalDate dataProvaMaisProxima) {
-		return null;
-	}
+	public SugestaoEstudo(Conteudo conteudo, double indicePrioridade, 
+			boolean temProvaFutura, LocalDate dataProvaMaisProxima) {
+        this.conteudo = conteudo;
+        this.indicePrioridade = indicePrioridade;
+        this.temProvaFutura = temProvaFutura;
+        this.dataProvaMaisProxima = dataProvaMaisProxima;
+    }
 
 	public Conteudo getConteudo() {
-		return null;
-	}
+        return conteudo;
+    }
 
-	public double getIndicePrioridade() {
-		return 0;
-	}
+    public double getIndicePrioridade() {
+        return indicePrioridade;
+    }
 
-	public boolean isTemProvaFutura() {
-		return false;
-	}
+    public boolean isTemProvaFutura() {
+        return temProvaFutura;
+    }
 
-	public LocalDate getDataProvaMaisProxima() {
-		return null;
-	}
+    public LocalDate getDataProvaMaisProxima() {
+        return dataProvaMaisProxima;
+    }
 
 }

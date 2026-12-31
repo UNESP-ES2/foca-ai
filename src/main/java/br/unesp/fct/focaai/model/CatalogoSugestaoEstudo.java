@@ -5,22 +5,26 @@ import java.util.ArrayList;
 
 public class CatalogoSugestaoEstudo {
 
-	private ArrayList sugestoes;
+	private ArrayList<SugestaoEstudo> sugestoes = new ArrayList<>();
 
 	public void adicionarSugestao(SugestaoEstudo nova) {
+        if (nova != null) {
+            this.sugestoes.add(nova);
+        }
+    }
 
-	}
+    public void removerSugestao(SugestaoEstudo remover) {
+        this.sugestoes.remove(remover);
+    }
 
-	public void removerSugestao(SugestaoEstudo remover) {
-
-	}
-
-	public ArrayList apresentarSugestoes() {
-		return null;
-	}
+	public ArrayList<SugestaoEstudo> apresentarSugestoes() {
+        return sugestoes;
+    }
 
 	public void criarSugestao(Conteudo conteudo, double indicePrioridade, boolean temProvaFutura, LocalDate dataProvaMaisProxima) {
-
+		SugestaoEstudo nova = new SugestaoEstudo(conteudo, indicePrioridade, temProvaFutura, dataProvaMaisProxima);
+        
+		adicionarSugestao(nova);
 	}
 
 }
