@@ -95,12 +95,14 @@ public class CatalogoRegistrosEstudo {
         return true;
     }
 
-    private int calcularTotalRealizadoPratico(int idMaterial) {
+    public int calcularTotalRealizadoPratico(int idMaterial) {
+        carregarJson();
         int soma = 0;
         for (RegistroSessaoEstudo sessao : registrosSessoes) {
             if (sessao.getRegistrosMateriais() == null) continue;
             for (RegistroEstudoMaterial rm : sessao.getRegistrosMateriais()) {
-                if (rm.getIdMaterial() == idMaterial) {
+                if (rm.getIdMaterial() == idMaterial && rm.getTipoMaterial() != null
+                        && (rm.getTipoMaterial().equalsIgnoreCase("Prático") || rm.getTipoMaterial().equalsIgnoreCase("Pratico"))) {
                     soma += rm.getQtdExerciciosRealizados();
                 }
             }
@@ -108,12 +110,14 @@ public class CatalogoRegistrosEstudo {
         return soma;
     }
 
-    private int calcularTotalRealizadoTeorico(int idMaterial) {
+    public int calcularTotalRealizadoTeorico(int idMaterial) {
+        carregarJson();
         int soma = 0;
         for (RegistroSessaoEstudo sessao : registrosSessoes) {
             if (sessao.getRegistrosMateriais() == null) continue;
             for (RegistroEstudoMaterial rm : sessao.getRegistrosMateriais()) {
-                if (rm.getIdMaterial() == idMaterial) {
+                if (rm.getIdMaterial() == idMaterial && rm.getTipoMaterial() != null
+                        && (rm.getTipoMaterial().equalsIgnoreCase("Teórico") || rm.getTipoMaterial().equalsIgnoreCase("Teorico"))) {
                     soma += rm.getQtdPaginasLidas();
                 }
             }

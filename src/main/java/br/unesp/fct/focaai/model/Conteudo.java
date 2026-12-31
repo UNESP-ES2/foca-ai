@@ -133,19 +133,32 @@ public class Conteudo {
         return StatusDominio.NaoCompreendido;
     }
 
-    // TODO: precisa verificar se há materiais, provas ou sessões de estudo vinculados ao conteúdo
     public Boolean verificarVinculosConteudo(int idConteudo) {
+        // 1. Bloqueia se houver qualquer sessão de estudo vinculada ao conteúdo
+        CatalogoSessoesEstudo catSessoes = new CatalogoSessoesEstudo();
+        for (SessaoEstudo s : catSessoes.recuperarSessoes()) {
+            if (s.getIdConteudo() == idConteudo) {
+                return true;
+            }
+        }
 
-        // materiais
-        // if (controladormaterial. ()) return true
+        // 2. Bloqueia se for o único conteúdo associado a uma Prova
+        CatalogoCompromisso catCompromisso = new CatalogoCompromisso();
+        for (Compromisso comp : catCompromisso.recuperarCompromissos()) {
+            if (comp.getTipo() == TipoCompromisso.Prova && comp.getConteudos() != null) {
+                boolean contemConteudo = false;
+                for (Conteudo c : comp.getConteudos()) {
+                    if (c.getIdConteudo() == idConteudo) {
+                        contemConteudo = true;
+                        break;
+                    }
+                }
+                if (contemConteudo && comp.getConteudos().size() == 1) {
+                    return true;
+                }
+            }
+        }
 
-        // provas
-        // if (controladorprova. ()) return true
-
-        // sessoes
-        // if (controladorsessao. ()) return true
-
-        return null;
+        return false;
     }
-
 }

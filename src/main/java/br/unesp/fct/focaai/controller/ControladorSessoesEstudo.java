@@ -106,6 +106,11 @@ public class ControladorSessoesEstudo {
 		ControladorDisciplina controladorDisciplina = new ControladorDisciplina();
 		boolean validacao1 = controladorDisciplina.validarDisciplina(Disciplina);
 
+		CatalogoSessoesEstudo catSessoesCheck = new CatalogoSessoesEstudo();
+		if (catSessoesCheck.verificarStatusSessaoAgendada(idSessao) == null) {
+			return; // RF5.12.1: não permite editar sessão Pendente ou Validada
+		}
+
 
 		if(validacao1 == true){
 
@@ -124,7 +129,7 @@ public class ControladorSessoesEstudo {
 				if (validacao3 == true){
 
 					CatalogoSessoesEstudo catalogoSessoesEstudo = new CatalogoSessoesEstudo();
-					boolean temConflito = catalogoSessoesEstudo.verificarConflito(data, horaInicio, horaFim);
+					boolean temConflito = catalogoSessoesEstudo.verificarConflito(data, horaInicio, horaFim, idSessao);
 
 
 					if (temConflito == false){
@@ -202,6 +207,10 @@ public class ControladorSessoesEstudo {
 
 		CatalogoDisciplinas catalogoDisciplinas = new CatalogoDisciplinas();
 		Disciplina d = catalogoDisciplinas.buscarDisciplina(novaDisciplina);
+
+		if (d == null) {
+			return new ArrayList<>();
+		}
 
 		return controladorConteudos1.listarConteudosDisciplina(d.getIdDisciplina());
 	}

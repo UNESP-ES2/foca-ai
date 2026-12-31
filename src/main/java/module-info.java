@@ -13,8 +13,8 @@ module br.unesp.fct.focaai {
     exports br.unesp.fct.focaai.controller;
     exports br.unesp.fct.focaai.model;
     exports br.unesp.fct.focaai.view;
-    opens br.unesp.fct.focaai to javafx.fxml, javafx.graphics, org.junit.platform.commons;
     opens br.unesp.fct.focaai.controller to com.fasterxml.jackson.databind, javafx.fxml, org.junit.platform.commons;
     exports br.unesp.fct.focaai.Json;
     opens br.unesp.fct.focaai.Json to com.fasterxml.jackson.databind, javafx.fxml, org.junit.platform.commons;
+    opens br.unesp.fct.focaai to com.fasterxml.jackson.databind, javafx.fxml, javafx.graphics, org.junit.platform.commons;
 }

@@ -37,7 +37,7 @@ public class ControladorConteudos {
 
 			int disciplina = buscarDisciplina(idConteudo);
 
-            boolean verificar = c.verificarDuplicidadeConteudo(disciplina, novoTitulo);
+            boolean verificar = c.verificarDuplicidadeConteudo(disciplina, novoTitulo, idConteudo);
 
 			if (verificar == false){
 				c.editarConteudo(idConteudo, novoTitulo);

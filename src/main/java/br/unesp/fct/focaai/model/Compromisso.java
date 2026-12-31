@@ -44,7 +44,7 @@ public class Compromisso {
 		this.data = data.toString();
 		this.horario = horario.toString();
 		this.disciplina = disciplina;
-		this.conteudos = conteudos;
+		this.conteudos = (tipo == TipoCompromisso.Prova && conteudos != null) ? conteudos : new ArrayList<>();
 	}
 
 	public String getData() {

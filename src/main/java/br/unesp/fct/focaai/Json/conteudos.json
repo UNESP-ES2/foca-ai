@@ -1,0 +1,22 @@
+[ {
+  "idConteudo" : 1,
+  "idDisciplina" : 1,
+  "titulo" : "Conteudo Sessao",
+  "percentualDeConclusao" : 0.0,
+  "statusDominio" : "Revisar",
+  "dataCadastro" : "2026-12-31T14:52:48.586517500"
+}, {
+  "idConteudo" : 2,
+  "idDisciplina" : 1,
+  "titulo" : "Conteudo Unico Prova",
+  "percentualDeConclusao" : 0.0,
+  "statusDominio" : "NaoCompreendido",
+  "dataCadastro" : "2026-12-31T14:52:51.582463600"
+}, {
+  "idConteudo" : 4,
+  "idDisciplina" : 1,
+  "titulo" : "Conteudo Livre 2",
+  "percentualDeConclusao" : 0.0,
+  "statusDominio" : "NaoCompreendido",
+  "dataCadastro" : "2026-12-31T14:52:52.228519800"
+} ]

@@ -1,25 +1,39 @@
 [ {
   "idCompromisso" : 1,
-  "titulo" : "Entrega Hoje",
+  "titulo" : "Entrega 14h30",
   "tipo" : "Trabalho",
   "data" : "2026-12-31",
-  "horario" : "18:00",
+  "horario" : "14:30",
   "disciplina" : 1,
   "conteudos" : [ ]
 }, {
   "idCompromisso" : 2,
-  "titulo" : "Apresentacao 7 dias",
-  "tipo" : "Apresentacao",
-  "data" : "2027-01-07",
+  "titulo" : "Prova Unica",
+  "tipo" : "Prova",
+  "data" : "2027-01-05",
   "horario" : "10:00",
   "disciplina" : 1,
-  "conteudos" : [ ]
+  "conteudos" : [ {
+    "idConteudo" : 2,
+    "idDisciplina" : 1,
+    "titulo" : "Conteudo Unico Prova",
+    "percentualDeConclusao" : 0.0,
+    "statusDominio" : "NaoCompreendido",
+    "dataCadastro" : "2026-12-31T14:52:51.582463600"
+  } ]
 }, {
   "idCompromisso" : 3,
-  "titulo" : "Evento 8 dias",
-  "tipo" : "Outro",
-  "data" : "2027-01-08",
-  "horario" : "14:00",
+  "titulo" : "Prova Dupla",
+  "tipo" : "Prova",
+  "data" : "2027-01-10",
+  "horario" : "10:00",
   "disciplina" : 1,
-  "conteudos" : [ ]
+  "conteudos" : [ {
+    "idConteudo" : 4,
+    "idDisciplina" : 1,
+    "titulo" : "Conteudo Livre 2",
+    "percentualDeConclusao" : 0.0,
+    "statusDominio" : "NaoCompreendido",
+    "dataCadastro" : "2026-12-31T14:52:52.228519800"
+  } ]
 } ]

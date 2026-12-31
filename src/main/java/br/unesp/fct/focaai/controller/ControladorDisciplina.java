@@ -20,15 +20,16 @@ public class ControladorDisciplina {
 
     public void editarNomeDisciplina(Disciplina disciplina, String novoNome) {
 
-        boolean existe = catalogoDisciplinas.verificarNomeJaExiste(novoNome);
+        if (disciplina == null || novoNome == null) {
+            return;
+        }
 
-        if (existe == false && disciplina != null) {
+        boolean existe = catalogoDisciplinas.verificarNomeJaExiste(novoNome, disciplina.getIdDisciplina());
+
+        if (existe == false) {
             for (Disciplina d: catalogoDisciplinas.listarDisciplinas()){
-                if (d.getNome().equals(disciplina.getNome())){
-
-                    // procura na lista a disciplina e altera o nome dela
-                    d.setNome(novoNome);
-
+                if (d.getIdDisciplina() == disciplina.getIdDisciplina()) {
+                    d.setNome(novoNome.trim());
                     break;
                 }
             }

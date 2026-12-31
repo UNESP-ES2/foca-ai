@@ -38,14 +38,34 @@ public class CatalogoSessoesEstudo {
 
 
 	public Boolean verificarConflito(LocalDate data, LocalTime horaInicio, LocalTime horaFim) {
-		carregarJson();
+		return verificarConflito(data, horaInicio, horaFim, -1);
+	}
 
-		for (SessaoEstudo s : sessoesPendentes) {
-			if (s.getData().equals(data)) {
+	// RF5.9 e RF5.9.1: verifica conflito com outras sessões e com compromissos acadêmicos
+	public Boolean verificarConflito(LocalDate data, LocalTime horaInicio, LocalTime horaFim, int idSessaoIgnorada) {
+		carregarJson();
+		String dataStr = data.toString();
+
+		// 1. Sobreposição com outra sessão de estudo
+		for (SessaoEstudo s : sessoesDeEstudo) {
+			if (s.getIdSessao() == idSessaoIgnorada) {
+				continue; // desconsidera a própria sessão em edição (CUE18 passo 6)
+			}
+			if (s.getData() != null && s.getData().equals(dataStr)) {
 				boolean sobrepoe = horaInicio.isBefore(LocalTime.parse(s.getHorarioTermino()))
 						&& horaFim.isAfter(LocalTime.parse(s.getHorarioInicio()));
-
 				if (sobrepoe) {
+					return true;
+				}
+			}
+		}
+
+		// 2. Conflito com compromisso acadêmico na mesma data (RF5.9.1: inicio <= horarioComp < fim)
+		CatalogoCompromisso catCompromisso = new CatalogoCompromisso();
+		for (Compromisso comp : catCompromisso.recuperarCompromissos()) {
+			if (comp.getData() != null && comp.getData().equals(dataStr) && comp.getHorario() != null) {
+				LocalTime horaComp = LocalTime.parse(comp.getHorario());
+				if (!horaComp.isBefore(horaInicio) && horaComp.isBefore(horaFim)) {
 					return true;
 				}
 			}

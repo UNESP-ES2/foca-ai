@@ -1,28 +1,18 @@
 [ {
   "idSessao" : 1,
   "data" : "2026-12-31",
-  "horarioInicio" : "09:00",
-  "horarioTermino" : "10:00",
+  "horarioInicio" : "10:00",
+  "horarioTermino" : "11:00",
   "idDisciplina" : 1,
   "idConteudo" : 1,
-  "materiais" : [ ],
-  "estado" : "Agendada"
-}, {
-  "idSessao" : 2,
-  "data" : "2026-12-31",
-  "horarioInicio" : "11:00",
-  "horarioTermino" : "12:00",
-  "idDisciplina" : 1,
-  "idConteudo" : 1,
-  "materiais" : [ ],
+  "materiais" : [ {
+    "titulo" : "Lista 1",
+    "tipo" : "Prático",
+    "qtdExercicios" : 20,
+    "qtdPaginas" : 0,
+    "idMaterial" : 1,
+    "idConteudo" : 1,
+    "nivelAssimilacao" : "NaoCompreendido"
+  } ],
   "estado" : "Validada"
-}, {
-  "idSessao" : 3,
-  "data" : "2027-01-07",
-  "horarioInicio" : "15:00",
-  "horarioTermino" : "16:00",
-  "idDisciplina" : 1,
-  "idConteudo" : 1,
-  "materiais" : [ ],
-  "estado" : "Pendente"
 } ]

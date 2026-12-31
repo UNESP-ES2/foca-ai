@@ -2,9 +2,21 @@
   "nome" : "Disciplina",
   "contagem" : 1
 }, {
+  "nome" : "Conteudo",
+  "contagem" : 4
+}, {
+  "nome" : "Material",
+  "contagem" : 2
+}, {
+  "nome" : "Sessao",
+  "contagem" : 1
+}, {
   "nome" : "Compromisso",
   "contagem" : 3
 }, {
-  "nome" : "Sessao",
-  "contagem" : 3
+  "nome" : "RegistroSessao",
+  "contagem" : 1
+}, {
+  "nome" : "RegistroMaterial",
+  "contagem" : 1
 } ]

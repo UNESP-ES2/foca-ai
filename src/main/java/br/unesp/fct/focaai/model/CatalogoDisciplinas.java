@@ -209,9 +209,12 @@ public class CatalogoDisciplinas{
         return removida;
     }
     
+    public boolean verificarNomeJaExiste(String nomeDisciplina) {
+        return verificarNomeJaExiste(nomeDisciplina, -1);
+    }
     
     
-    public boolean verificarNomeJaExiste (String nomeDisciplina){
+    public boolean verificarNomeJaExiste (String nomeDisciplina, int idDisciplinaIgnorada){
         // case insensitive -> verifica se as palavras são iguais (independente se estão em maiúsculo ou minúsculo cada letra)
         // IMPORTANTE: para caracteres especiais como acentos, a função entende como palavra diferente 
         //      (Ex: "História" != "Historia") -> portanto cadastra as duas
@@ -219,16 +222,15 @@ public class CatalogoDisciplinas{
         //      porém essa verificação ocorre na interface (diagrama cadastrar e editar disciplina) -> .trim()
         
         carregarJson();
+        if (nomeDisciplina == null) return false;
+        String nomeLimpo = nomeDisciplina.trim();
         
-        for (Disciplina d: disciplinas){
-            
-            // compara ignorando o letra maiúscula e letra minúscula
-            if (d.getNome().equalsIgnoreCase(nomeDisciplina)){
-                
-                // existe
+        for (Disciplina d : disciplinas) {
+            if (d.getIdDisciplina() == idDisciplinaIgnorada) continue;
+            if (d.getNome() != null && d.getNome().trim().equalsIgnoreCase(nomeLimpo)) {
                 return true;
             }
-        }
+    }
         
         // não existe
         return false;

@@ -1,4 +1,4 @@
-package br.unesp.fct.focaai.Json;
+package br.unesp.fct.focaai;
 
 import br.unesp.fct.focaai.controller.ControladorCalendario;
 import br.unesp.fct.focaai.model.*;

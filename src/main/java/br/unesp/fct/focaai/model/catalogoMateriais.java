@@ -82,16 +82,22 @@ public class catalogoMateriais {
         salvarJson();
     }
 
-    public void editarMaterial(String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
-
+    public void editarMaterial(int idMaterial, String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
+        carregarJson();
+        for (Material m : materiais) {
+            if (m.getIdMaterial() == idMaterial) {
+                m.editarMaterial(titulo, tipo, qtdExercicios, qtdPaginas);
+                break;
+            }
+        }
+        salvarJson();
     }
 
-    // TODO: ver se está atualizando percentual e status do domínio (ainda não é possível pois nn tem sessão de estudo)
     public void excluirMaterial(int idMaterial) {
         carregarJson();
 
         ControladorConteudos controladorConteudos = new ControladorConteudos();
-        int idConteudo = 1;
+        int idConteudo = -1;
 
         for (Material m: materiais){
 
@@ -109,6 +115,11 @@ public class catalogoMateriais {
                 break;
             }
         }
+
+        if (idConteudo == -1) {
+            return; // material não encontrado
+        }
+
 
         // recalculando percentual de conclusão do Conteúdo e atualizando o status de domínio
         CatalogoConteudos catalogoConteudos = new CatalogoConteudos();
@@ -128,18 +139,21 @@ public class catalogoMateriais {
 
 
     public Boolean verificarDuplicidadeTituloMaterial(String titulo, int idConteudo) {
-        carregarJson();
+        return verificarDuplicidadeTituloMaterial(titulo, idConteudo, -1);
+    }
 
+    public Boolean verificarDuplicidadeTituloMaterial(String titulo, int idConteudo, int idMaterialIgnorado) {
+        carregarJson();
+        if (titulo == null) return false;
+        String tituloLimpo = titulo.trim();
 
         for (Material m : materiais) {
-
-            // ja existe
-            if (m.getTitulo().equals(titulo) && m.getIdConteudo() == idConteudo) {
+            if (m.getIdMaterial() == idMaterialIgnorado) continue;
+            if (m.getIdConteudo() == idConteudo && m.getTitulo() != null
+                    && m.getTitulo().trim().equalsIgnoreCase(tituloLimpo)) {
                 return true;
             }
         }
-
-        // nao existe
         return false;
     }
 
@@ -228,33 +242,15 @@ public class catalogoMateriais {
     }
 
     public Boolean verificarTotalMinimoRealizadoPratico(int idMaterial, int novoTotal) {
-        carregarJson();
-
-        for (Material m: materiais){
-            if (m.getIdMaterial() == idMaterial){
-                if (novoTotal >= m.getQtdExercicios()){
-                    return true;
-                }
-                return false;
-            }
-        }
-
-        return false;
+        CatalogoRegistrosEstudo catRegs = new CatalogoRegistrosEstudo();
+        int jaRealizado = catRegs.calcularTotalRealizadoPratico(idMaterial);
+        return novoTotal >= jaRealizado;
     }
 
     public Boolean verificarTotalMinimoRealizadoTeorico(int idMaterial, int novoTotal) {
-        carregarJson();
-
-        for (Material m: materiais){
-            if (m.getIdMaterial() == idMaterial){
-                if (novoTotal >= m.getQtdPaginas()){
-                    return true;
-                }
-                return false;
-            }
-        }
-
-        return false;
+        CatalogoRegistrosEstudo catRegs = new CatalogoRegistrosEstudo();
+        int jaRealizado = catRegs.calcularTotalRealizadoTeorico(idMaterial);
+        return novoTotal >= jaRealizado;
     }
 
     public void salvarJson() {

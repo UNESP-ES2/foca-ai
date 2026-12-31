@@ -1,0 +1,16 @@
+[ {
+  "idRegistroSessao" : 1,
+  "idSessao" : 1,
+  "duracaoRealMinutos" : 60,
+  "dataValidacao" : "2026-12-31T14:52:49.929793600",
+  "registrosMateriais" : [ {
+    "idRegistroMaterial" : 1,
+    "idRegistroSessao" : 1,
+    "idMaterial" : 1,
+    "tipoMaterial" : "Prático",
+    "qtdExerciciosRealizados" : 10,
+    "qtdPaginasLidas" : 0,
+    "nivelAssimilacao" : "Revisar",
+    "dataRegistro" : "2026-12-31T14:52:49.715882200"
+  } ]
+} ]

@@ -89,7 +89,15 @@ public class Material {
     }
 
     public void editarMaterial(String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
-
+        this.titulo = titulo;
+        this.tipo = tipo;
+        if (tipo != null && (tipo.equalsIgnoreCase("Prático") || tipo.equalsIgnoreCase("Pratico"))) {
+            this.qtdExercicios = qtdExercicios;
+            this.qtdPaginas = 0;
+        } else {
+            this.qtdExercicios = 0;
+            this.qtdPaginas = qtdPaginas;
+        }
     }
 
     public void calcularNivelAssimilacao(int idMaterial) {

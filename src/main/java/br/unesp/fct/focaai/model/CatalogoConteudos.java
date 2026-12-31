@@ -54,22 +54,53 @@ public class CatalogoConteudos {
     public void excluirConteudo(int idConteudo) {
         carregarJson();
 
-        conteudos.removeIf(c -> Objects.equals(c.getIdConteudo(), idConteudo));
+        // RF2.16: impede exclusão se houver sessão vinculada ou se for único conteúdo de uma Prova
+        if (Boolean.TRUE.equals(verificarVinculosConteudo(idConteudo))) {
+            return;
+        }
 
+        // RF2.16.3.1: exclui todos os materiais vinculados ao conteúdo
+        catalogoMateriais catMateriais = new catalogoMateriais();
+        ArrayList<Material> mats = catMateriais.listarMateriais(idConteudo);
+        for (Material m : mats) {
+            catMateriais.excluirMaterial(m.getIdMaterial());
+        }
+
+        // RF2.16.3.3: desfaz vínculo com provas que possuem outros conteúdos associados
+        CatalogoCompromisso catCompromisso = new CatalogoCompromisso();
+        boolean alterouProvas = false;
+        for (Compromisso comp : catCompromisso.recuperarCompromissos()) {
+            if (comp.getTipo() == TipoCompromisso.Prova && comp.getConteudos() != null) {
+                boolean removeu = comp.getConteudos().removeIf(c -> c.getIdConteudo() == idConteudo);
+                if (removeu) {
+                    alterouProvas = true;
+                }
+            }
+        }
+        if (alterouProvas) {
+            catCompromisso.salvarJson();
+        }
+
+        // RF2.16.3: exclui o conteúdo
+        conteudos.removeIf(c -> Objects.equals(c.getIdConteudo(), idConteudo));
         salvarJson();
     }
 
     public Boolean verificarDuplicidadeConteudo(int disciplina, String titulo) {
+        return verificarDuplicidadeConteudo(disciplina, titulo, -1);
+    }
+
+    public Boolean verificarDuplicidadeConteudo(int disciplina, String titulo, int idConteudoIgnorado) {
 
         carregarJson();
+        if (titulo == null || conteudos == null) return false;
+        String tituloLimpo = titulo.trim();
 
-        if (conteudos != null) {
-            for (Conteudo c : conteudos) {
-                if (c.getIdDisciplina() == disciplina && c.getTitulo().equalsIgnoreCase(titulo)) {
-
-                    // ja existe
-                    return true;
-                }
+        for (Conteudo c : conteudos) {
+            if (c.getIdConteudo() == idConteudoIgnorado) continue;
+            if (c.getIdDisciplina() == disciplina && c.getTitulo() != null
+                    && c.getTitulo().trim().equalsIgnoreCase(tituloLimpo)) {
+                return true;
             }
         }
 
@@ -193,7 +224,7 @@ public class CatalogoConteudos {
 
                 Disciplina d = catalogoDisciplinas.buscarDisciplina(disciplina);
 
-                if (d.getIdDisciplina() == c.getIdDisciplina()){
+                if (d != null && d.getIdDisciplina() == c.getIdDisciplina()){
                     return true;
                 }
             }

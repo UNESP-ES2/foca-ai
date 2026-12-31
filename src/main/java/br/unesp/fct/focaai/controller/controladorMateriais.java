@@ -27,29 +27,34 @@ public class controladorMateriais {
             
 	}
 
-	// TODO: para implementar o restante, precisa da parte de sessões de estudo
 	public void editarMaterial(int idMaterial, int idConteudo, String titulo, String tipo, int qtdExercicios, int qtdPaginas) {
-
 		catalogoMateriais c = new catalogoMateriais();
-
-		boolean verificar = c.verificarDuplicidadeTituloMaterial(titulo, idConteudo);
-
-		if (verificar == false){
-			boolean verificar2;
-
-			// prático -> verifica se a nova quantidade de exercícios não é menor que a registrada
-			if (tipo.equals("Prático")){
-				verificar2 = c.verificarTotalMinimoRealizadoPratico(idMaterial, qtdExercicios);
-			}
-
-			// teórico -> verifica se a nova quantidade de páginas não é menor que a registrada
-			else{
-				verificar2 = c.verificarTotalMinimoRealizadoTeorico(idMaterial, qtdPaginas);
-			}
-
-
+		Material materialAtual = c.buscarMaterialPorId(idMaterial);
+		if (materialAtual == null) {
+			return;
 		}
 
+		// Ignora o próprio material na checagem de duplicidade
+		boolean duplicado = c.verificarDuplicidadeTituloMaterial(titulo, idConteudo, idMaterial);
+		if (duplicado) {
+			return;
+		}
+
+		// Só valida mínimo já realizado se o tipo permaneceu o mesmo (RF3.22.2 e RF3.22.3)
+		boolean mesmoTipo = materialAtual.getTipo() != null && materialAtual.getTipo().equalsIgnoreCase(tipo);
+		if (mesmoTipo) {
+			boolean totalValido;
+			if (tipo.equalsIgnoreCase("Prático") || tipo.equalsIgnoreCase("Pratico")) {
+				totalValido = c.verificarTotalMinimoRealizadoPratico(idMaterial, qtdExercicios);
+			} else {
+				totalValido = c.verificarTotalMinimoRealizadoTeorico(idMaterial, qtdPaginas);
+			}
+			if (!totalValido) {
+				return;
+			}
+		}
+
+		c.editarMaterial(idMaterial, titulo, tipo, qtdExercicios, qtdPaginas);
 	}
 
 	public void confirmarEdicaoMaterial(Boolean confirma) {
