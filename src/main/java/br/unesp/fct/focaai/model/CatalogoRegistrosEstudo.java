@@ -115,6 +115,24 @@ public class CatalogoRegistrosEstudo {
         return soma;
     }
 
+    public ArrayList<RegistroSessaoEstudo> recuperarRegistrosSessoes() {
+        carregarJson();
+        return registrosSessoes;
+    }
+
+    public ArrayList<RegistroEstudoMaterial> recuperarRegistrosMateriais() {
+        carregarJson();
+        ArrayList<RegistroEstudoMaterial> todos = new ArrayList<>();
+        for (RegistroSessaoEstudo rs : registrosSessoes) {
+            if (rs.getRegistrosMateriais() != null) {
+                todos.addAll(rs.getRegistrosMateriais());
+            }
+        }
+        
+        this.registrosMateriais = todos;
+        return todos;
+    }
+
     
     public RegistroSessaoEstudo registrarEstudoSessao(int idSessao, int duracaoReal,
                                                       ArrayList<RegistroEstudoMaterial> registrosMateriais) {

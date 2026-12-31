@@ -166,6 +166,11 @@ public class CatalogoSessoesEstudo {
 		salvarJson();
 	}
 
+	public ArrayList<SessaoEstudo> recuperarSessoes() {
+		carregarJson();
+    	return sessoesDeEstudo;
+	}
+
 	public void verificarEIncluirSessoesEncerradasSemDuplicidade() {
 		carregarJson();
 
